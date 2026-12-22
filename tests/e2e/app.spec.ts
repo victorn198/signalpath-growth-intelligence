@@ -88,14 +88,14 @@ test('serves the analytical engine and both real marts from the built site', asy
 test('the last selection wins and mixed filters retain the authoritative item revenue', async ({ page }) => {
   await page.goto('/')
   await expect(page.locator('.metric-card strong').last()).toHaveText('$56,324')
-  // Issue consecutive period changes in one browser task instead of waiting for each query result.
-  await page.locator('.period-options').evaluate(el => {
-    for (const name of ['7 days', 'History', '30 days', '7 days']) {
-      const button = Array.from(el.querySelectorAll('button')).find(item => item.textContent === name)
-      if (!button) throw new Error('Missing period control: ' + name)
-      button.click()
-    }
-  })
+  // Begin with History and finish with 7 days, on separate frames. Accepting only
+  // the first input cannot satisfy the ending 7-day date and independent totals.
+  for (const name of ['History', '30 days', '7 days']) {
+    const period = page.locator('.period-options').getByRole('button', { name, exact: true })
+    expect(await period.isEnabled()).toBe(true)
+    await period.click()
+    await page.evaluate(() => new Promise(requestAnimationFrame))
+  }
   await expect(page.locator('.metric-card strong').nth(1)).toHaveText('26,355')
   await expect(page.locator('.scope-caption')).toContainText('2021-01-25')
   await page.getByLabel('Channel', { exact: true }).selectOption('direct')
