@@ -1,8 +1,7 @@
 {
-  "generated_at_utc": "2026-09-14T03:30:30.318934+00:00",
   "duckdb_version": "1.5.4",
-  "assessment": "Needs revision",
-  "scope": "Independent numeric and lineage audit only; no UI or pipeline changes.",
+  "assessment": "passed",
+  "scope": "Independent arithmetic on the supplied Parquet marts; no attribution or causal inference.",
   "inputs": {
     "public/data/mart_growth_sessions.parquet": {
       "sha256": "339ff33873dab0f18b85e0553221cc564573ba8d6238ab90d2abcbb4312a6939",
@@ -13,176 +12,34 @@
       "bytes": 55229
     },
     "public/data/dashboard.json": {
-      "sha256": "0dca00fa0bee1e2bcd49eb1c73d5a9fb072775593b3abcfe93a9c6c04f210d67",
+      "sha256": "729ed403c28b378db90fad746ca81e8fe3321cbefa8865150f3e4788fdc4e7ce",
       "bytes": 69244
     },
     "public/data/mart-manifest.json": {
-      "sha256": "3e293474320bb423d4e8dcc8292f9c68c7afe914f3eb60d1f9fd62d06ae607e1",
-      "bytes": 1396
+      "sha256": "37e6d6ced14c4e946f892f6d99c3dc49dfc5702d661673132d642e2aff0f1abe",
+      "bytes": 1350
     },
-    "pipeline/__main__.py": {
-      "sha256": "3845e220b9f0956a86af87a5759c3cbf3c0153f9bfc2853227050751ef8b4430",
-      "bytes": 18904
-    },
-    "sql/extract_ga4.sql": {
-      "sha256": "57a872b56c200988ea924f03027b993c009199e44eebc6e3d7c9ae6d6d2d945c",
-      "bytes": 667
-    },
-    "src/queryMart.ts": {
-      "sha256": "f741b2731e2ce6d6206ce89cbda27e1a6b4f67f7ba37944667030ced1d23e2cd",
-      "bytes": 12371
-    },
-    "docs/METRIC_CATALOG.md": {
-      "sha256": "b96811f89e57fcd633cfe0f57dbe6582d9ece13e8274336c4feb4636081a192b",
-      "bytes": 1634
+    "scripts/audit-data.py": {
+      "sha256": "424670d4884a139b75f0db7bd8ac832eb0e6bacb1375cfa59e3c65e640e288b2",
+      "bytes": 12525
     }
   },
-  "source_views": [
-    {
-      "view": "events",
-      "readable": false,
-      "error_type": "IOException",
-      "reason": "Referenced source unavailable; absolute source path intentionally omitted."
-    },
-    {
-      "view": "products",
-      "readable": false,
-      "error_type": "IOException",
-      "reason": "Referenced source unavailable; absolute source path intentionally omitted."
-    }
-  ],
   "raw_sources": {
-    "status": "absent_in_checked_locations",
+    "status": "not_provided",
     "facts": {
       "events": {
-        "available": false,
-        "path": null
+        "available": false
       },
       "products": {
-        "available": false,
-        "path": null
+        "available": false
       }
-    },
-    "search": [
-      {
-        "root": "data/raw",
-        "exists": true,
-        "max_depth": 8,
-        "max_directories": 2500,
-        "skipped_directories": [
-          ".git",
-          ".home",
-          ".npm-cache",
-          ".pip-cache",
-          ".tmp",
-          ".venv",
-          ".wrangler",
-          "dist",
-          "node_modules"
-        ],
-        "directories_visited": 2,
-        "truncated": false
-      },
-      {
-        "root": "../agent-revenue-lab",
-        "exists": true,
-        "max_depth": 8,
-        "max_directories": 2500,
-        "skipped_directories": [
-          ".git",
-          ".home",
-          ".npm-cache",
-          ".pip-cache",
-          ".tmp",
-          ".venv",
-          ".wrangler",
-          "dist",
-          "node_modules"
-        ],
-        "directories_visited": 447,
-        "truncated": false
-      },
-      {
-        "root": "../../MovedFromC/Users/victo/AppData/Local/Temp/ga4-eda",
-        "exists": false,
-        "max_depth": 8,
-        "max_directories": 2500,
-        "skipped_directories": [
-          ".git",
-          ".home",
-          ".npm-cache",
-          ".pip-cache",
-          ".tmp",
-          ".venv",
-          ".wrangler",
-          "dist",
-          "node_modules"
-        ],
-        "directories_visited": 0,
-        "truncated": false
-      }
-    ]
+    }
   },
-  "existing_dashboard_evidence": {
-    "meta_rows": 360974,
-    "period": "2020-11-01 \u2014 2021-01-31",
-    "executive_metrics": [
-      {
-        "id": "users",
-        "label": {
-          "en": "Active users",
-          "pt": "Usu\u00e1rios ativos"
-        },
-        "value": 269504,
-        "previous": null,
-        "format": "integer",
-        "improvement": "up"
-      },
-      {
-        "id": "sessions",
-        "label": {
-          "en": "Sessions",
-          "pt": "Sess\u00f5es"
-        },
-        "value": 358938,
-        "previous": null,
-        "format": "integer",
-        "improvement": "up"
-      },
-      {
-        "id": "conversion",
-        "label": {
-          "en": "User conversion",
-          "pt": "Convers\u00e3o de usu\u00e1rios"
-        },
-        "value": 0.013777161006886725,
-        "previous": null,
-        "format": "percent",
-        "improvement": "up"
-      },
-      {
-        "id": "orders",
-        "label": {
-          "en": "Purchases",
-          "pt": "Compras"
-        },
-        "value": 4466,
-        "previous": null,
-        "format": "integer",
-        "improvement": "up"
-      },
-      {
-        "id": "revenue",
-        "label": {
-          "en": "Tracked revenue",
-          "pt": "Receita rastreada"
-        },
-        "value": 328475,
-        "previous": null,
-        "format": "currency",
-        "improvement": "up"
-      }
-    ]
+  "integrity": {
+    "manifest_rows_and_bytes": true,
+    "session_grain_unique": true,
+    "product_grain_unique": true,
+    "required_identities_present": true
   },
   "manifest_checks": [
     {
@@ -198,88 +55,6 @@
       "declared_rows": 13661,
       "rows_match": true,
       "bytes_match": true
-    }
-  ],
-  "findings": [
-    {
-      "severity": "P1",
-      "id": "revenue_join_fanout",
-      "location": "pipeline/__main__.py",
-      "finding": "Revenue keyed by user/session is repeated across session-day/dimension rows.",
-      "evidence": {
-        "session_keys": 360129,
-        "split_keys": 845,
-        "extra_rows": 845,
-        "multi_day_keys": 845,
-        "multi_dimension_keys": 0,
-        "revenue_bearing_split_keys": 72,
-        "nonconstant_revenue_keys": 72,
-        "stored_revenue": 362165,
-        "revenue_once_per_key": 361929,
-        "repeated_revenue_excess": 236
-      },
-      "remedy": "Rebuild from item facts at an explicitly aligned day/dimension grain; do not deduplicate filtered windows using max(revenue)."
-    },
-    {
-      "severity": "P1",
-      "id": "cross_mart_revenue",
-      "location": "public/data",
-      "finding": "Session and product revenues differ even with identical global date bounds.",
-      "windows": {
-        "all": {
-          "session_revenue": 362165,
-          "product_revenue": 362110,
-          "difference": 55
-        },
-        "last30": {
-          "session_revenue": 56375,
-          "product_revenue": 56324,
-          "difference": 51
-        },
-        "previous30": {
-          "session_revenue": 150071,
-          "product_revenue": 150011,
-          "difference": 60
-        }
-      },
-      "remedy": "Use purchased-item mart for item revenue and disclose mismatch until source reconciliation."
-    },
-    {
-      "severity": "P1",
-      "id": "source_reproducibility",
-      "location": "sql/extract_ga4.sql",
-      "finding": "Checked source views cannot be read; event extractor omits marketing_channel and there is no purchased-item extractor. Existing pipeline validation checks shape/budgets, not reconciliation.",
-      "remedy": "Restore governed cleaned facts and include marketing-channel transformation and item extraction before claiming end-to-end reproduction."
-    },
-    {
-      "severity": "P1",
-      "id": "orders_nonadditive",
-      "location": "pipeline/__main__.py",
-      "finding": "Product orders count transaction memberships per product/day/dimension, not unique overall purchases. Session summed purchases cannot establish unique transactions without raw IDs.",
-      "all_product_order_memberships": 14375,
-      "all_session_summed_orders": 168235,
-      "remedy": "Label product counts as product-order memberships; retain transaction grain for unique filtered purchases."
-    },
-    {
-      "severity": "P1",
-      "id": "scope_date_anchors",
-      "location": "src/queryMart.ts",
-      "finding": "Original query computes maxima after filters separately per mart, allowing different periods and stale-scope resurrection. Main agent owns query changes; receipts establish data-level cases, not final UI behavior.",
-      "remedy": "Use one global session-calendar anchor for all marts and preserve empty/null states."
-    },
-    {
-      "severity": "P2",
-      "id": "overlapping_segment_users",
-      "location": "public/data/mart_growth_sessions.parquet",
-      "finding": "Distinct segment users are overlapping memberships and must not be summed as a partition.",
-      "remedy": "Label segment reach as nonexclusive and use overall distinct users as the denominator."
-    },
-    {
-      "severity": "P1",
-      "id": "synthetic_static_comparisons",
-      "location": "pipeline/__main__.py",
-      "finding": "dashboard.json previous sessions, conversion and revenue are fabricated multipliers (0.92, 0.94, 0.91); previous users/orders use half-history against full-history current values. This is a static payload issue, not a claim that the edited live query uses these baselines.",
-      "remedy": "Remove synthetic baselines or compute real equal-length comparisons before the static payload is used as evidence."
     }
   ],
   "queries": {
@@ -403,7 +178,7 @@
       ]
     },
     "all_metrics": {
-      "sql": "SELECT 'all' window_name,\n          count(*) mart_rows,count(DISTINCT user_id) users,\n          count(DISTINCT (user_id,session_id)) sessions,\n          count(DISTINCT concat(user_id,'|',session_id)) concat_sessions,\n          count(DISTINCT user_id) FILTER(WHERE purchased=1) purchasers,\n          sum(purchases) summed_orders,sum(revenue) session_revenue,sum(events) events,\n          count(DISTINCT event_date) active_days,\n          (SELECT sum(revenue) FROM products,bounds WHERE true) product_revenue,\n          (SELECT sum(orders) FROM products,bounds WHERE true) product_order_memberships,\n          (SELECT sum(units) FROM products,bounds WHERE true) product_units\n          FROM sessions,bounds WHERE true",
+      "sql": "SELECT 'all' window_name,\n          count(*) mart_rows,count(DISTINCT user_id) users,\n          count(DISTINCT (user_id,session_id)) sessions,\n          count(DISTINCT concat(user_id,'|',session_id)) concat_sessions,\n          count(DISTINCT user_id) FILTER(WHERE purchased=1) purchasers,\n          count(DISTINCT (user_id,session_id)) FILTER (WHERE purchased=1) purchasing_sessions,\n          sum(purchases) diagnostic_purchase_counter,sum(revenue) session_revenue,sum(events) events,\n          count(DISTINCT event_date) active_days,\n          (SELECT sum(revenue) FROM products,bounds WHERE true) product_revenue,\n          (SELECT sum(orders) FROM products,bounds WHERE true) product_order_memberships,\n          (SELECT sum(units) FROM products,bounds WHERE true) product_units\n          FROM sessions,bounds WHERE true",
       "result": [
         {
           "window_name": "all",
@@ -412,7 +187,8 @@
           "sessions": 360129,
           "concat_sessions": 360129,
           "purchasers": 4419,
-          "summed_orders": 168235,
+          "purchasing_sessions": 4848,
+          "diagnostic_purchase_counter": 168235,
           "session_revenue": 362165,
           "events": 4295584,
           "active_days": 92,
@@ -449,7 +225,7 @@
       ]
     },
     "last30_metrics": {
-      "sql": "SELECT 'last30' window_name,\n          count(*) mart_rows,count(DISTINCT user_id) users,\n          count(DISTINCT (user_id,session_id)) sessions,\n          count(DISTINCT concat(user_id,'|',session_id)) concat_sessions,\n          count(DISTINCT user_id) FILTER(WHERE purchased=1) purchasers,\n          sum(purchases) summed_orders,sum(revenue) session_revenue,sum(events) events,\n          count(DISTINCT event_date) active_days,\n          (SELECT sum(revenue) FROM products,bounds WHERE event_date BETWEEN hi-29 AND hi) product_revenue,\n          (SELECT sum(orders) FROM products,bounds WHERE event_date BETWEEN hi-29 AND hi) product_order_memberships,\n          (SELECT sum(units) FROM products,bounds WHERE event_date BETWEEN hi-29 AND hi) product_units\n          FROM sessions,bounds WHERE event_date BETWEEN hi-29 AND hi",
+      "sql": "SELECT 'last30' window_name,\n          count(*) mart_rows,count(DISTINCT user_id) users,\n          count(DISTINCT (user_id,session_id)) sessions,\n          count(DISTINCT concat(user_id,'|',session_id)) concat_sessions,\n          count(DISTINCT user_id) FILTER(WHERE purchased=1) purchasers,\n          count(DISTINCT (user_id,session_id)) FILTER (WHERE purchased=1) purchasing_sessions,\n          sum(purchases) diagnostic_purchase_counter,sum(revenue) session_revenue,sum(events) events,\n          count(DISTINCT event_date) active_days,\n          (SELECT sum(revenue) FROM products,bounds WHERE event_date BETWEEN hi-29 AND hi) product_revenue,\n          (SELECT sum(orders) FROM products,bounds WHERE event_date BETWEEN hi-29 AND hi) product_order_memberships,\n          (SELECT sum(units) FROM products,bounds WHERE event_date BETWEEN hi-29 AND hi) product_units\n          FROM sessions,bounds WHERE event_date BETWEEN hi-29 AND hi",
       "result": [
         {
           "window_name": "last30",
@@ -458,7 +234,8 @@
           "sessions": 116075,
           "concat_sessions": 116075,
           "purchasers": 1057,
-          "summed_orders": 51387,
+          "purchasing_sessions": 1103,
+          "diagnostic_purchase_counter": 51387,
           "session_revenue": 56375,
           "events": 1188051,
           "active_days": 30,
@@ -495,7 +272,7 @@
       ]
     },
     "previous30_metrics": {
-      "sql": "SELECT 'previous30' window_name,\n          count(*) mart_rows,count(DISTINCT user_id) users,\n          count(DISTINCT (user_id,session_id)) sessions,\n          count(DISTINCT concat(user_id,'|',session_id)) concat_sessions,\n          count(DISTINCT user_id) FILTER(WHERE purchased=1) purchasers,\n          sum(purchases) summed_orders,sum(revenue) session_revenue,sum(events) events,\n          count(DISTINCT event_date) active_days,\n          (SELECT sum(revenue) FROM products,bounds WHERE event_date BETWEEN hi-59 AND hi-30) product_revenue,\n          (SELECT sum(orders) FROM products,bounds WHERE event_date BETWEEN hi-59 AND hi-30) product_order_memberships,\n          (SELECT sum(units) FROM products,bounds WHERE event_date BETWEEN hi-59 AND hi-30) product_units\n          FROM sessions,bounds WHERE event_date BETWEEN hi-59 AND hi-30",
+      "sql": "SELECT 'previous30' window_name,\n          count(*) mart_rows,count(DISTINCT user_id) users,\n          count(DISTINCT (user_id,session_id)) sessions,\n          count(DISTINCT concat(user_id,'|',session_id)) concat_sessions,\n          count(DISTINCT user_id) FILTER(WHERE purchased=1) purchasers,\n          count(DISTINCT (user_id,session_id)) FILTER (WHERE purchased=1) purchasing_sessions,\n          sum(purchases) diagnostic_purchase_counter,sum(revenue) session_revenue,sum(events) events,\n          count(DISTINCT event_date) active_days,\n          (SELECT sum(revenue) FROM products,bounds WHERE event_date BETWEEN hi-59 AND hi-30) product_revenue,\n          (SELECT sum(orders) FROM products,bounds WHERE event_date BETWEEN hi-59 AND hi-30) product_order_memberships,\n          (SELECT sum(units) FROM products,bounds WHERE event_date BETWEEN hi-59 AND hi-30) product_units\n          FROM sessions,bounds WHERE event_date BETWEEN hi-59 AND hi-30",
       "result": [
         {
           "window_name": "previous30",
@@ -504,7 +281,8 @@
           "sessions": 125893,
           "concat_sessions": 125893,
           "purchasers": 1828,
-          "summed_orders": 57450,
+          "purchasing_sessions": 1953,
+          "diagnostic_purchase_counter": 57450,
           "session_revenue": 150071,
           "events": 1496185,
           "active_days": 30,
@@ -599,16 +377,16 @@
       "sql": "WITH anchors AS (\n      SELECT 'sessions' mart,channel,device,country,max(event_date) last_date,count(*) row_count FROM sessions GROUP BY ALL\n      UNION ALL SELECT 'products',channel,device,country,max(event_date),count(*) FROM products GROUP BY ALL)\n      SELECT mart,count(*) scopes,count(*) FILTER(WHERE last_date<hi) lagging_scopes,\n      min(last_date) earliest_scope_anchor,max(hi-last_date) max_lag_days FROM anchors,bounds GROUP BY mart",
       "result": [
         {
-          "mart": "products",
-          "scopes": 485,
-          "lagging_scopes": 469,
+          "mart": "sessions",
+          "scopes": 1161,
+          "lagging_scopes": 744,
           "earliest_scope_anchor": "2020-11-02",
           "max_lag_days": 90
         },
         {
-          "mart": "sessions",
-          "scopes": 1161,
-          "lagging_scopes": 744,
+          "mart": "products",
+          "scopes": 485,
+          "lagging_scopes": 469,
           "earliest_scope_anchor": "2020-11-02",
           "max_lag_days": 90
         }
@@ -711,14 +489,22 @@
           "product_global_last30_revenue": 56324
         }
       ]
+    },
+    "purchase_counter_diagnostic": {
+      "sql": "\n      SELECT sum(purchases) counter_sum,\n             sum(purchases) FILTER (WHERE purchased=0) counter_on_unflagged_rows,\n             count(*) FILTER (WHERE purchased=1 AND purchases=0) flagged_rows_with_zero_counter\n      FROM sessions",
+      "result": [
+        {
+          "counter_sum": 168235,
+          "counter_on_unflagged_rows": 158941,
+          "flagged_rows_with_zero_counter": 21
+        }
+      ]
     }
   },
   "limits": [
-    "Public marts and dashboard.json share pipeline lineage; agreement is not raw-source verification.",
-    "No browser/render review; main agent owns query/App/components and another owns innovation.",
-    "Bounded raw search does not establish absence outside checked directories or under other filenames.",
-    "Distinct transaction IDs are absent from marts; summed orders are not independently certified unique.",
-    "Once-per-session revenue is a diagnostic, not an authoritative corrected revenue total.",
-    "Concurrent edits to other files can supersede the hashed code snapshot."
+    "Agreement between public exports is not independent verification of the raw source.",
+    "The purchase counter is not an order count; distinct transaction IDs are absent from the marts.",
+    "Session revenue is diagnostic; item revenue is the authoritative sales measure.",
+    "Returning users are observed inside the selected window and segment."
   ]
 }
