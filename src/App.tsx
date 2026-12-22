@@ -127,7 +127,7 @@ export default function App() {
       <section className="panel detail"><div className="panel-title"><h2>{page.id==='funnel'?(lang==='pt'?'Detalhe dos eventos da jornada':'Journey event detail'):page.id==='products'?page.detailTitle[lang]:`${lang==='pt'?'Detalhe por segmento':'Segment detail'} · ${mart.context.dimension}`}</h2><span>{page.id==='funnel'?(lang==='pt'?'Referência arquivada · não revalidada':'Full-source reference · not revalidated'):t.details}</span></div><DataGrid rows={displayedDetail} lang={lang} /></section>
       </>}
       </>}
-      <section className="trust"><div><h2>{t.trust}</h2><p>{data.meta.limitations[lang]}</p>{page.id === 'trust' && <MartVerifier file="mart_growth_sessions.parquet" lang={lang}/>}</div><div><span>{lang==='pt'?'Gerado em':'Built'}</span><b>{data.meta.builtAt}</b></div><div><span>{lang==='pt'?'Eventos na fonte':'Source events'}</span><b>{data.meta.rows.toLocaleString(lang==='pt'?'pt-BR':'en-US')}</b></div></section>
+      <section className="trust"><div><h2>{t.trust}</h2><p>{data.meta.limitations[lang]}</p>{page.id === 'trust' && <MartVerifier lang={lang}/>}</div><div><span>{lang==='pt'?'Gerado em':'Built'}</span><b>{data.meta.builtAt}</b></div><div><span>{lang==='pt'?'Eventos na fonte':'Source events'}</span><b>{data.meta.rows.toLocaleString(lang==='pt'?'pt-BR':'en-US')}</b></div></section>
     </main>
     <footer><span>SignalPath · Portfolio case by Victor N.</span><a href="mailto:victorn198@outlook.com">{t.contact}<ExternalLink size={14} /></a></footer>
   </div>

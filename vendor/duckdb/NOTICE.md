@@ -1,0 +1,5 @@
+# Browser analytics runtime
+
+This directory serves the MIT-licensed [DuckDB-Wasm](https://github.com/duckdb/duckdb-wasm) worker and identical decompressed MVP module from the npm lockfile's `@duckdb/duckdb-wasm@1.32.0`. The [DuckDB](https://github.com/duckdb/duckdb) engine is version 1.4.3. The release uses the signed, unmodified [official Parquet extension for that engine and platform](https://extensions.duckdb.org/v1.4.3/wasm_mvp/parquet.duckdb_extension.wasm). Its upstream SHA-256 is checked at build time and DuckDB's signature verification remains enabled. These files do not transmit analytics to DuckDB or retrieve code from a CDN.
+
+Engine/extension and browser bindings are distributed under [the DuckDB MIT license](https://github.com/duckdb/duckdb/blob/v1.4.3/LICENSE) and [DuckDB-Wasm MIT license](https://github.com/duckdb/duckdb-wasm/blob/main/LICENSE); embedded upstream notices are retained. Upgrade the npm package, explicit runtime version and signed engine/target extension as a set, then run the production-browser test and size checks.

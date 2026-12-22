@@ -1,5 +1,5 @@
 duckdb==1.5.4
-pyarrow>=18,<21
-pytest>=8,<9
+pyarrow==25.0.0
+pytest==9.1.1
 google-cloud-bigquery>=3.30,<4
 dbt-duckdb>=1.9,<2

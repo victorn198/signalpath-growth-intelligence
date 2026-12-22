@@ -1,6 +1,7 @@
 import { buildMartQueries, type DrillItem, type FilterState } from './martQueries'
 export type { DrillItem, FilterState } from './martQueries'
 import { QueryScheduler } from './queryScheduler'
+import { startDuckDB } from './duckdbRuntime'
 import type { BreakdownRow, SeriesPoint } from './types'
 
 export type MartResult = {
@@ -14,31 +15,16 @@ export type MartResult = {
 }
 
 let connectionPromise: Promise<import('@duckdb/duckdb-wasm').AsyncDuckDBConnection> | undefined
-let database: import('@duckdb/duckdb-wasm').AsyncDuckDB | undefined
-const registeredMarts = new Set<string>()
 
+function connection() {
+  return connectionPromise ??= startDuckDB().catch(error => { connectionPromise = undefined; throw error })
+}
 
-async function connection() {
-  if (!connectionPromise) connectionPromise = (async () => {
-    const duckdb = await import('@duckdb/duckdb-wasm')
-    const bundle = await duckdb.selectBundle(duckdb.getJsDelivrBundles())
-    const workerUrl = URL.createObjectURL(new Blob([`importScripts("${bundle.mainWorker!}");`], { type: 'text/javascript' }))
-    const db = new duckdb.AsyncDuckDB(new duckdb.ConsoleLogger(), new Worker(workerUrl))
-    await db.instantiate(bundle.mainModule, bundle.pthreadWorker)
-    URL.revokeObjectURL(workerUrl)
-    database = db
-    await db.registerFileURL('growth.parquet', new URL('./data/mart_growth_sessions.parquet', window.location.href).href, duckdb.DuckDBDataProtocol.HTTP, false)
-    registeredMarts.add('growth.parquet')
-    return db.connect()
-  })().catch(error => { connectionPromise = undefined; throw error })
-  const con = await connectionPromise
-  // The compact item mart is the revenue authority; session revenue is non-additive across days.
-  if (!registeredMarts.has('products.parquet')) {
-    const duckdb = await import('@duckdb/duckdb-wasm')
-    await database!.registerFileURL('products.parquet', new URL('./data/mart_growth_products.parquet', window.location.href).href, duckdb.DuckDBDataProtocol.HTTP, false)
-    registeredMarts.add('products.parquet')
-  }
-  return con
+// Fixed-file query; never accept a filename or SQL fragment from UI input.
+export async function verifySessionRows(): Promise<number> {
+  const con = await connection()
+  const result = await con.query("select count(*) as rows from read_parquet('growth.parquet')")
+  return Number(result.get(0)?.rows)
 }
 
 const records = (table: { toArray: () => Record<string, unknown>[] }) => table.toArray().map(row => Object.fromEntries(Object.entries(row).map(([key, value]) => [key, typeof value === 'bigint' ? Number(value) : value]))) as Record<string, string | number>[]
