@@ -20,6 +20,20 @@
 - Journey stages are independent event audiences. They are not a certified sequential funnel.
 - Revenue uses the item mart as its authority; user-segment counts are non-additive across overlapping segments.
 
-## Acceptance result
+## Reproduce the acceptance checks
 
-The dashboard passed Python data tests, Vitest component tests, Playwright interaction checks, desktop capture at 1440x900 and mobile capture at 390x844. Remaining limitations are source limitations, not hidden calculations.
+From a clean checkout, install the Python dependencies and run `npm ci`. The published marts are sufficient; do not download from BigQuery, rebuild the marts, or deploy the dashboard to test it.
+
+| Check | Command | What it establishes |
+| --- | --- | --- |
+| Snapshot and metric contracts | `python -m pipeline validate`, `python scripts/validate-framework.py`, `python -m pytest -q` | Data shape, quality gates and expected results for the JavaScript dashboard SQL executed in native DuckDB. |
+| UI components | `npm test` | Formatting, interactions and analytical views in the test DOM, not a browser rendering. |
+| Real user journey | `npx playwright install chromium`, then `npm run test:e2e` | Builds the production site, serves it on loopback, drives Chromium, checks on-screen totals, keyboard/size cases, empty or failure states as covered by the scenarios. No Edge installation or deployment. |
+| Portfolio previews | `npm run build`, then `npm run capture` | Renders the six English pages and the Portuguese executive view on desktop and mobile. Screenshots are evidence of appearance, not independent validation of numbers. |
+| Decision latency | `npm run build`, then `node scripts/benchmark-browser.mjs` | Times first KPI, first 7-day filter, and return to the cached 30-day scope on the verified snapshot. Local single-user measurements are not production SLAs. |
+
+For a preinstalled Chromium executable set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to its path; otherwise Playwright uses its installed browser. The browser benchmark first runs an unreported warm-up, then seven fresh browser contexts with off-origin traffic blocked. It reports median, minimum and maximum, checks actual sessions and item revenue at each step, and stops on an error or unexpected result. The browser process is already running; executable launch and public network latency are not measured.
+
+**Reconciliation targets.** The 30-day window ending 2021-01-31 has 116,075 distinct user-session pairs and USD 56,324 in item revenue; its seven-day counterpart has 26,355 and USD 5,542. Filtering that week to the direct channel and mobile devices yields 2,346 and USD 387. These numbers come from independent queries at their respective mart grains, not from archived KPI metadata. None measures causal growth or real-world conversion lift.
+
+The [CI workflow](../.github/workflows/quality.yml) is the automated gate. For a new commit report the checks actually run, not old screenshots or a previous run's result.

@@ -12,10 +12,10 @@ test('renders dynamic metrics, five executive lenses, language and mobile layout
   await expect(page.locator('.decision-lab')).toContainText('Sessions per user')
   await page.getByRole('tab', { name: 'Stability' }).click()
   await expect(page.locator('.decision-lab')).toContainText('coefficient of variation')
-  const before=await page.locator('.metric-card strong').first().innerText()
+  await expect(page.locator('.metric-card strong').first()).toHaveText('92,825')
   await page.locator('.period-options').getByRole('button', { name: '7 days' }).click()
   await page.locator('.decision-strip:not(.is-loading)').waitFor({ timeout: 90000 })
-  await expect.poll(()=>page.locator('.metric-card strong').first().innerText()).not.toBe(before)
+  await expect(page.locator('.metric-card strong').first()).toHaveText('21,596')
   await page.getByRole('button',{name:'PT'}).click()
   await expect(page.getByText('Escopo da análise')).toBeVisible()
   expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true)
@@ -66,16 +66,42 @@ test('keeps full-source funnel stages explicit and filtered purchaser behavior s
   await expect(page.locator('.analysis-grid .panel').first()).toContainText('Purchasers over time')
 })
 
-test('loads only compact marts and shares the item revenue authority', async ({ page }) => {
-  test.setTimeout(120000)
-  const requests:string[]=[]
-  page.on('request',request=>{if(request.url().includes('mart_growth_products.parquet'))requests.push(request.url())})
+test('serves the analytical engine and both real marts from the built site', async ({ page, context, baseURL }) => {
+  const origin = new URL(baseURL!).origin
+  const external = new Set<string>()
+  const data = new Set<string>()
+  await context.route('**/*', route => {
+    const url = new URL(route.request().url())
+    if (/^https?:$/.test(url.protocol) && url.origin !== origin) {
+      external.add(url.hostname)
+      return route.abort()
+    }
+    if (url.pathname.endsWith('.parquet')) data.add(url.pathname.split('/').at(-1)!)
+    return route.continue()
+  })
   await page.goto('/')
-  await page.locator('.decision-strip:not(.is-loading)').waitFor({ timeout: 90000 })
-  expect(requests.length).toBeGreaterThan(0)
-  await page.getByRole('button',{name:'Product Performance'}).click()
-  await page.locator('.decision-strip:not(.is-loading)').waitFor({ timeout: 90000 })
-  expect(requests.length).toBeGreaterThan(0)
+  await expect(page.locator('.metric-card strong').last()).toHaveText('$56,324')
+  expect([...external]).toEqual([])
+  expect([...data].sort()).toEqual(['mart_growth_products.parquet', 'mart_growth_sessions.parquet'])
+})
+
+test('the last selection wins and mixed filters retain the authoritative item revenue', async ({ page }) => {
+  await page.goto('/')
+  await expect(page.locator('.metric-card strong').last()).toHaveText('$56,324')
+  // Issue consecutive period changes in one browser task instead of waiting for each query result.
+  await page.locator('.period-options').evaluate(el => {
+    for (const name of ['7 days', 'History', '30 days', '7 days']) {
+      const button = Array.from(el.querySelectorAll('button')).find(item => item.textContent === name)
+      if (!button) throw new Error('Missing period control: ' + name)
+      button.click()
+    }
+  })
+  await expect(page.locator('.metric-card strong').nth(1)).toHaveText('26,355')
+  await expect(page.locator('.scope-caption')).toContainText('2021-01-25')
+  await page.getByLabel('Channel', { exact: true }).selectOption('direct')
+  await page.getByLabel('Device', { exact: true }).selectOption('mobile')
+  await expect(page.locator('.metric-card strong').nth(1)).toHaveText('2,346')
+  await expect(page.locator('.metric-card strong').last()).toHaveText('$387')
 })
 
 test('reconciles displayed revenue and sessions and verifies responsive renders', async ({ page }) => {
