@@ -37,3 +37,15 @@ For a preinstalled Chromium executable set `PLAYWRIGHT_CHROMIUM_EXECUTABLE` to i
 **Reconciliation targets.** The 30-day window ending 2021-01-31 has 116,075 distinct user-session pairs and USD 56,324 in item revenue; its seven-day counterpart has 26,355 and USD 5,542. Filtering that week to the direct channel and mobile devices yields 2,346 and USD 387. These numbers come from independent queries at their respective mart grains, not from archived KPI metadata. None measures causal growth or real-world conversion lift.
 
 The [CI workflow](../.github/workflows/quality.yml) is the automated gate. For a new commit report the checks actually run, not old screenshots or a previous run's result.
+
+
+## Engineering decisions recorded with this revision
+
+[ICM](../CONTEXT.md) routes changes to the published marts or the browser. [PStack 8dc8b6a](https://github.com/backnotprop/pstack/tree/8dc8b6a4d148e04599f0f09ea5043e7a8f87a343/skills) guided the review: six worktrees covered integration, business measures, data builds, user experience, release dependencies and independent QA. The delivery gate is a draft PR, not a deployment.
+
+- **Metric contract:** 158,941 of 168,235 legacy counter units occur on rows without a purchase flag. Count distinct flagged user/session pairs for purchasing sessions. Compare with [the SQL receipts](audit-evidence.json), not an image or a counter name.
+- **Adversarial checks:** a clean checkout must audit the public inputs even when a neighboring fixture contains a similarly named but unrelated file. Ten abandoned filter requests must not run ten queued reads before the user's final selection.
+- **Architecture:** separate SQL construction from the browser runtime. Native DuckDB tests exercise the same SQL as the React app. Retain the static site rather than introducing a server without a demonstrated benefit.
+- **Reproduction:** use the built-app browser workflow for availability, controls and captures. Measure different window sizes or cache states separately. Do not call local timings public-site latency.
+
+These are the applicable `swarm`, `interrogate`, `architect`, `tdd`, `benchmark-checklist` and `autopilot-stack` gates. The processes are not a claim that every optional playbook was executed.
