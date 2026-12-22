@@ -17,6 +17,10 @@ React e ECharts oferecem uma interface própria; DuckDB cria marts reproduzívei
 
 Os filtros globais são **Período**, **Canal**, **Dispositivo** e **País**. A seleção recalcula KPIs e tendências compatíveis por SQL nos marts Parquet compactos. Cada período finito é comparado com a janela imediatamente anterior de mesma duração; o histórico completo não inventa comparação quando não existe uma janela anterior completa.
 
+**Consultar ou compartilhar uma página.** A navegação atualiza o endereço (por exemplo, `?view=products`) e funciona com o botão Voltar. O link abre a página, não uma cópia dos filtros selecionados. No celular, deslize a navegação do relatório na horizontal para acessar todas as páginas.
+
+**Sem mouse.** Abra **Ver valores por dia** abaixo da tendência para ler a série no modo selecionado (valor, índice ou variação). Na divisão por segmentos, abra **Ver valores e detalhar segmento** e ative o nome do segmento. Use **Voltar nível** para retornar. Os botões do cabeçalho ordenam a tabela de detalhe; **Exportar CSV** exporta o resultado completo do recorte na ordem escolhida, não apenas as linhas visíveis.
+
 ## Dicionário de indicadores
 
 | Indicador | Por que foi escolhido | Cálculo e granularidade | Interpretação correta |

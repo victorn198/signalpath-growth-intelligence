@@ -17,6 +17,10 @@ React and ECharts provide a custom product interface; DuckDB builds reproducible
 
 Global filters are **Period**, **Channel**, **Device**, and **Country**. A selection recalculates compatible KPIs and trends with SQL against compact Parquet marts. Each finite period is compared with the immediately preceding window of equal length; full history is shown without an invented comparison when no complete prior window exists.
 
+**Read or share a view.** Navigation updates the address (for example, `?view=products`) and works with Back. The link opens that page, not a copy of your filter selections. On a phone, swipe the report navigation horizontally to reach every page.
+
+**Without a mouse.** Open **View daily values** under a trend for its current presentation (value, index or change). In a breakdown, open **View values and drill into a segment** and activate a segment name. Use **Drill up** to return. Column-header buttons sort the detail table; **Export CSV** exports the complete current detail result in the selected sort order, not just the visible rows.
+
 ## Indicator dictionary
 
 | Indicator | Why it was chosen | Calculation and grain | Correct interpretation |
