@@ -6,7 +6,7 @@ import type { BreakdownRow, Lang } from './types'
 
 afterEach(cleanup)
 
-const values = { users: 100, purchasers: 95, conversion: .95, orders: 190, revenue: 1900, returningUsers: 95, return: .95, productRevenue: 600, productUnits: 300 }
+const values = { users: 100, purchasers: 95, conversion: .95, purchasingSessions: 190, revenue: 1900, returningUsers: 95, return: .95, productRevenue: 600, productUnits: 300 }
 const breakdown: BreakdownRow[] = [{ name: 'A', value: 90, share: .3 }, { name: 'B', value: 80, share: 80 / 300 }]
 const props = { values, breakdown, detail: [], referenceDetail: [], trend: [], lang: 'en' as Lang }
 function open(pageId: string, tab: string, extra: Partial<typeof props> = {}) {
@@ -99,10 +99,10 @@ describe('Bilingual lens presentation', () => {
     expect(screen.getByText(/Not a forecast/)).toBeTruthy()
   })
 
-  it('caps funnel incremental orders consistently with conversion', () => {
+  it('caps funnel incremental purchasing sessions consistently with conversion', () => {
     open('funnel', 'Conversion recovery')
     expect(stat('incremental purchasers')).toBe('+5')
-    expect(stat('incremental purchase records')).toBe('+10')
+    expect(stat('incremental purchasing sessions')).toBe('+10')
     expect(stat('incremental revenue')).toBe('+$100')
   })
 
@@ -112,10 +112,10 @@ describe('Bilingual lens presentation', () => {
     expect(stat('simulated rate')).toBe('100.0%')
   })
 
-  it('uses runtime revenue and purchase records with full product mart totals, never top-20 order sums', () => {
+  it('uses runtime revenue and purchasing sessions with full product mart totals, never top-20 order sums', () => {
     render(<PageInsight {...props} pageId="products" detail={[{ product: 'Top item', orders: 1, units: 2, revenue: 3 }]} />)
     fireEvent.click(screen.getByRole('tab', { name: 'Purchase and item totals' }))
-    expect(stat('revenue per purchase record')).toBe('$10')
+    expect(stat('revenue per purchasing session')).toBe('$10')
     expect(stat('item units · full mart')).toBe('300')
     expect(stat('item revenue · full mart')).toBe('$600')
     expect(screen.queryByText('units per purchase')).toBeNull()

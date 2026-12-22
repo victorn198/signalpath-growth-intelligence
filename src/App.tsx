@@ -36,7 +36,7 @@ export default function App() {
   const metricDefinitions=page.id==='trust'?page.metrics.map(metric=>metric.id==='engaged'?{...metric,id:'sessions',label:{en:'Distinct sessions',pt:'Sessões distintas'},format:'integer' as const}:metric):page.metrics
   const metrics = metricDefinitions.map(metric => {
     const id = page.id === 'products' && metric.id === 'revenue' ? 'productRevenue' : metric.id
-    const label = metric.id === 'users' ? { en: 'Observed users', pt: 'Usuários observados' } : metric.id === 'orders' ? { en: 'Purchase records', pt: 'Registros de compra' } : id === 'productRevenue' ? { en: 'Item revenue', pt: 'Receita dos itens' } : metric.label
+    const label = metric.id === 'users' ? { en: 'Observed users', pt: 'Usuários observados' } : id === 'productRevenue' ? { en: 'Item revenue', pt: 'Receita dos itens' } : metric.label
     return { ...metric, label, value: mart?.current[id] ?? 0, previous: mart?.previous[id] ?? 0 }
   })
   const trend = mart?.trend ?? []
