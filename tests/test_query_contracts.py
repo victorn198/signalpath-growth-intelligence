@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def queries():
     script = """
       const ts = await import('typescript'); const fs = await import('node:fs');
-      const source = fs.readFileSync('src/queryMart.ts','utf8');
+      const source = fs.readFileSync('src/martQueries.ts','utf8');
       const js = ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
       const {buildMartQueries} = await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
       const result = {};

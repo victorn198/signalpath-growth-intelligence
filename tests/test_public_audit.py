@@ -11,8 +11,8 @@ def test_public_audit_works_in_a_clean_clone_without_discovering_neighbor_files(
     # Old checkouts had machine-local paths in the audit. A broken *fixture*
     # alongside this isolated clone must never be treated as one of its sources.
     project = tmp_path / "sample"
-    for name in ("scripts/audit-data.py", "pipeline/__main__.py", "sql/extract_ga4.sql",
-                 "src/queryMart.ts", "docs/METRIC_CATALOG.md"):
+    (project / "docs").mkdir(parents=True)
+    for name in ("scripts/audit-data.py",):
         dest = project / name
         dest.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(ROOT / name, dest)

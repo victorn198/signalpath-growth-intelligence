@@ -20,7 +20,7 @@ def main() -> None:
     assert manifest.get("marts"), "mart manifest is empty"
     for name, spec in manifest["marts"].items():
         assert spec.get("file") and spec.get("rows") is not None, f"incomplete mart metadata: {name}"
-    for path in [ROOT / "src/queryMart.ts", ROOT / "src/App.tsx"]:
+    for path in [ROOT / "src/martQueries.ts", ROOT / "src/App.tsx"]:
         source = path.read_text(encoding="utf-8")
         assert "comparison" in source, f"comparison contract absent from {path.name}"
     print("Framework publication gates passed")
