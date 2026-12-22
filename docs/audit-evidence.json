@@ -12,12 +12,12 @@
       "bytes": 55229
     },
     "public/data/dashboard.json": {
-      "sha256": "729ed403c28b378db90fad746ca81e8fe3321cbefa8865150f3e4788fdc4e7ce",
-      "bytes": 69244
+      "sha256": "3774388f54813befd1fd7105368a5f6186a7280f23767e5392455a906780b041",
+      "bytes": 14947
     },
     "public/data/mart-manifest.json": {
-      "sha256": "37e6d6ced14c4e946f892f6d99c3dc49dfc5702d661673132d642e2aff0f1abe",
-      "bytes": 1350
+      "sha256": "6e55e0efce2adcf0899a658383438144a5af85744e9fb3b7e4192be4cd262ae7",
+      "bytes": 1726
     },
     "scripts/audit-data.py": {
       "sha256": "424670d4884a139b75f0db7bd8ac832eb0e6bacb1375cfa59e3c65e640e288b2",
