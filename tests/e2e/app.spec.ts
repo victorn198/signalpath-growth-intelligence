@@ -141,3 +141,20 @@ test('returns to the top when changing dashboard pages',async({page})=>{
   await page.getByRole('button',{name:'Journey Evidence'}).click()
   await expect.poll(()=>page.evaluate(()=>window.scrollY)).toBe(0)
 })
+
+test('a failed worker load offers a retry instead of an indefinitely empty dashboard', async ({ page, context }) => {
+  let blocked = 0
+  const engineWorker = '**/runtime/**/worker.js'
+  await context.route(engineWorker, route => {
+    blocked++
+    return route.abort()
+  })
+  await page.goto('/')
+  await expect(page.locator('.query-error')).toBeVisible({ timeout: 30_000 })
+  expect(blocked).toBeGreaterThan(0)
+  await expect(page.locator('.metric-card')).toHaveCount(0)
+  await context.unroute(engineWorker)
+  await page.getByRole('button', { name: 'Restore default view' }).click()
+  await expect(page.locator('.metric-card strong').last()).toHaveText('$56,324', { timeout: 45_000 })
+  await expect(page.locator('.query-error')).toHaveCount(0)
+})
