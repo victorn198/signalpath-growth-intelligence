@@ -59,7 +59,7 @@ def raw_inputs(root, *, bad_products=False):
         """, [str(events)])
         excl = 'exclude (country)' if bad_products else ''
         con.execute(f"""copy (select * {excl}, 10 item_revenue,'shirt' product_type,'Shirt' item_name,
-                     1 quantity from read_parquet(?)) to ? (format parquet)""",[str(events),str(products)])
+                     1 quantity from read_parquet($1)) to $2 (format parquet)""",[str(events),str(products)])
     return events, products
 
 
