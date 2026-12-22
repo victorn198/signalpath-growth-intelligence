@@ -1,0 +1,431 @@
+[
+  {
+    "id": "executive",
+    "title": {
+      "en": "Executive Growth",
+      "pt": "Crescimento Executivo"
+    },
+    "eyebrow": {
+      "en": "Growth pulse",
+      "pt": "Pulso de crescimento"
+    },
+    "question": {
+      "en": "Where is growth healthy, and where is the funnel leaking?",
+      "pt": "Onde o crescimento está saudável e onde o funil perde usuários?"
+    },
+    "metrics": [
+      {
+        "id": "users",
+        "label": {
+          "en": "Active users",
+          "pt": "Usuários ativos"
+        },
+        "format": "integer",
+        "improvement": "up"
+      },
+      {
+        "id": "sessions",
+        "label": {
+          "en": "Sessions",
+          "pt": "Sessões"
+        },
+        "format": "integer",
+        "improvement": "up"
+      },
+      {
+        "id": "conversion",
+        "label": {
+          "en": "User conversion",
+          "pt": "Conversão de usuários"
+        },
+        "format": "percent",
+        "improvement": "up"
+      },
+      {
+        "id": "purchasingSessions",
+        "label": {
+          "en": "Purchasing sessions",
+          "pt": "Sessões com compra"
+        },
+        "format": "integer",
+        "improvement": "up"
+      },
+      {
+        "id": "revenue",
+        "label": {
+          "en": "Tracked revenue",
+          "pt": "Receita rastreada"
+        },
+        "format": "currency",
+        "improvement": "up"
+      }
+    ],
+    "trendTitle": {
+      "en": "Daily active users",
+      "pt": "Usuários ativos por dia"
+    },
+    "breakdownTitle": {
+      "en": "Acquisition mix",
+      "pt": "Mix de aquisição"
+    },
+    "detailTitle": {
+      "en": "Country opportunity detail",
+      "pt": "Detalhe de oportunidade por país"
+    },
+    "finding": {
+      "en": "Conversion is concentrated in a narrow share of active users; channel quality matters more than raw traffic.",
+      "pt": "A conversão está concentrada em uma pequena parcela dos usuários ativos; qualidade do canal importa mais que tráfego bruto."
+    },
+    "action": {
+      "en": "Shift budget tests toward channels with repeatable purchase intent and validate tracking before scaling.",
+      "pt": "Direcione testes de orçamento para canais com intenção de compra recorrente e valide o rastreamento antes de escalar."
+    }
+  },
+  {
+    "id": "funnel",
+    "title": {
+      "en": "Funnel & Journey",
+      "pt": "Funil e Jornada"
+    },
+    "eyebrow": {
+      "en": "Behavior path",
+      "pt": "Caminho comportamental"
+    },
+    "question": {
+      "en": "At which behavior step does purchase intent collapse?",
+      "pt": "Em qual etapa comportamental a intenção de compra desaba?"
+    },
+    "metrics": [
+      {
+        "id": "users",
+        "label": {
+          "en": "Active users",
+          "pt": "Usuários ativos"
+        },
+        "format": "integer",
+        "improvement": "up"
+      },
+      {
+        "id": "sessions",
+        "label": {
+          "en": "Sessions",
+          "pt": "Sessões"
+        },
+        "format": "integer",
+        "improvement": "up"
+      },
+      {
+        "id": "conversion",
+        "label": {
+          "en": "User conversion",
+          "pt": "Conversão de usuários"
+        },
+        "format": "percent",
+        "improvement": "up"
+      },
+      {
+        "id": "purchasingSessions",
+        "label": {
+          "en": "Purchasing sessions",
+          "pt": "Sessões com compra"
+        },
+        "format": "integer",
+        "improvement": "up"
+      }
+    ],
+    "trendTitle": {
+      "en": "Purchasers over time",
+      "pt": "Compradores ao longo do tempo"
+    },
+    "breakdownTitle": {
+      "en": "Event progression",
+      "pt": "Progressão de eventos"
+    },
+    "detailTitle": {
+      "en": "Funnel stage detail",
+      "pt": "Detalhe das etapas do funil"
+    },
+    "finding": {
+      "en": "The largest decision gap appears before checkout rather than at payment completion.",
+      "pt": "A maior lacuna de decisão aparece antes do checkout, e não na conclusão do pagamento."
+    },
+    "action": {
+      "en": "Instrument product-view to cart transitions and test clearer product-level calls to action.",
+      "pt": "Instrumente a transição de visualização para carrinho e teste chamadas para ação mais claras nos produtos."
+    }
+  },
+  {
+    "id": "acquisition",
+    "title": {
+      "en": "Acquisition Quality",
+      "pt": "Qualidade de Aquisição"
+    },
+    "eyebrow": {
+      "en": "Channel economics",
+      "pt": "Economia dos canais"
+    },
+    "question": {
+      "en": "Which channels bring qualified behavior instead of superficial visits?",
+      "pt": "Quais canais trazem comportamento qualificado em vez de visitas superficiais?"
+    },
+    "metrics": [
+      {
+        "id": "users",
+        "label": {
+          "en": "Active users",
+          "pt": "Usuários ativos"
+        },
+        "format": "integer",
+        "improvement": "up"
+      },
+      {
+        "id": "sessions",
+        "label": {
+          "en": "Sessions",
+          "pt": "Sessões"
+        },
+        "format": "integer",
+        "improvement": "up"
+      },
+      {
+        "id": "conversion",
+        "label": {
+          "en": "User conversion",
+          "pt": "Conversão de usuários"
+        },
+        "format": "percent",
+        "improvement": "up"
+      },
+      {
+        "id": "purchasingSessions",
+        "label": {
+          "en": "Purchasing sessions",
+          "pt": "Sessões com compra"
+        },
+        "format": "integer",
+        "improvement": "up"
+      }
+    ],
+    "trendTitle": {
+      "en": "Qualified users over time",
+      "pt": "Usuários qualificados ao longo do tempo"
+    },
+    "breakdownTitle": {
+      "en": "Users by channel",
+      "pt": "Usuários por canal"
+    },
+    "detailTitle": {
+      "en": "Channel quality detail",
+      "pt": "Detalhe de qualidade dos canais"
+    },
+    "finding": {
+      "en": "Traffic volume and conversion propensity do not move together across channels.",
+      "pt": "Volume de tráfego e propensão à conversão não caminham juntos entre os canais."
+    },
+    "action": {
+      "en": "Evaluate acquisition on purchase progression and engagement, not sessions alone.",
+      "pt": "Avalie aquisição pela progressão até a compra e engajamento, não apenas por sessões."
+    }
+  },
+  {
+    "id": "products",
+    "title": {
+      "en": "Product Performance",
+      "pt": "Desempenho de Produtos"
+    },
+    "eyebrow": {
+      "en": "Merchandising signal",
+      "pt": "Sinal de merchandising"
+    },
+    "question": {
+      "en": "Which product groups translate attention into tracked revenue?",
+      "pt": "Quais grupos de produtos transformam atenção em receita rastreada?"
+    },
+    "metrics": [
+      {
+        "id": "conversion",
+        "label": {
+          "en": "User conversion",
+          "pt": "Conversão de usuários"
+        },
+        "format": "percent",
+        "improvement": "up"
+      },
+      {
+        "id": "purchasingSessions",
+        "label": {
+          "en": "Purchasing sessions",
+          "pt": "Sessões com compra"
+        },
+        "format": "integer",
+        "improvement": "up"
+      },
+      {
+        "id": "revenue",
+        "label": {
+          "en": "Tracked revenue",
+          "pt": "Receita rastreada"
+        },
+        "format": "currency",
+        "improvement": "up"
+      }
+    ],
+    "trendTitle": {
+      "en": "Demand signal",
+      "pt": "Sinal de demanda"
+    },
+    "breakdownTitle": {
+      "en": "Revenue by product group",
+      "pt": "Receita por grupo de produtos"
+    },
+    "detailTitle": {
+      "en": "Product opportunity detail",
+      "pt": "Detalhe de oportunidade de produto"
+    },
+    "finding": {
+      "en": "A small set of product groups captures most tracked purchase value.",
+      "pt": "Um pequeno conjunto de grupos de produtos concentra a maior parte do valor de compra rastreado."
+    },
+    "action": {
+      "en": "Prioritize discovery and landing-page tests for high-intent groups while monitoring concentration risk.",
+      "pt": "Priorize testes de descoberta e landing pages para grupos de alta intenção, monitorando o risco de concentração."
+    }
+  },
+  {
+    "id": "retention",
+    "title": {
+      "en": "Repeat Behavior",
+      "pt": "Comportamento Recorrente"
+    },
+    "eyebrow": {
+      "en": "Return behavior",
+      "pt": "Comportamento de retorno"
+    },
+    "question": {
+      "en": "Do acquired users return, or does growth depend on replacement traffic?",
+      "pt": "Usuários adquiridos retornam ou o crescimento depende de tráfego de reposição?"
+    },
+    "metrics": [
+      {
+        "id": "return",
+        "label": {
+          "en": "Multi-day users",
+          "pt": "Usuários em vários dias"
+        },
+        "format": "percent",
+        "improvement": "up"
+      },
+      {
+        "id": "users",
+        "label": {
+          "en": "Active users",
+          "pt": "Usuários ativos"
+        },
+        "format": "integer",
+        "improvement": "up"
+      },
+      {
+        "id": "sessions",
+        "label": {
+          "en": "Sessions",
+          "pt": "Sessões"
+        },
+        "format": "integer",
+        "improvement": "up"
+      },
+      {
+        "id": "conversion",
+        "label": {
+          "en": "User conversion",
+          "pt": "Conversão de usuários"
+        },
+        "format": "percent",
+        "improvement": "up"
+      }
+    ],
+    "trendTitle": {
+      "en": "Returning users by day within the window",
+      "pt": "Usuários que voltaram por dia na janela"
+    },
+    "breakdownTitle": {
+      "en": "Repeat behavior by device",
+      "pt": "Comportamento recorrente por dispositivo"
+    },
+    "detailTitle": {
+      "en": "Return context",
+      "pt": "Contexto de retorno"
+    },
+    "finding": {
+      "en": "Repeat-day behavior is materially smaller than initial reach, limiting compounding growth.",
+      "pt": "O comportamento de retorno em dias diferentes é muito menor que o alcance inicial, limitando o crescimento composto."
+    },
+    "action": {
+      "en": "Create lifecycle experiments by first product and acquisition channel, then measure second-session lift.",
+      "pt": "Crie experimentos de ciclo de vida por primeiro produto e canal de aquisição e meça o aumento da segunda sessão."
+    }
+  },
+  {
+    "id": "trust",
+    "title": {
+      "en": "Data Trust",
+      "pt": "Confiança dos Dados"
+    },
+    "eyebrow": {
+      "en": "Measurement governance",
+      "pt": "Governança de mensuração"
+    },
+    "question": {
+      "en": "Can decision-makers trust the event model and its limitations?",
+      "pt": "Os decisores podem confiar no modelo de eventos e em suas limitações?"
+    },
+    "metrics": [
+      {
+        "id": "rows",
+        "label": {
+          "en": "Events modeled",
+          "pt": "Eventos modelados"
+        },
+        "format": "integer",
+        "improvement": "up"
+      },
+      {
+        "id": "sessions",
+        "label": {
+          "en": "Distinct sessions",
+          "pt": "Sessões distintas"
+        },
+        "format": "integer",
+        "improvement": "up"
+      },
+      {
+        "id": "days",
+        "label": {
+          "en": "Coverage days",
+          "pt": "Dias cobertos"
+        },
+        "format": "integer",
+        "improvement": "up"
+      }
+    ],
+    "trendTitle": {
+      "en": "Daily source volume",
+      "pt": "Volume diário da fonte"
+    },
+    "breakdownTitle": {
+      "en": "Event coverage",
+      "pt": "Cobertura de eventos"
+    },
+    "detailTitle": {
+      "en": "Metric lineage checks",
+      "pt": "Verificações de linhagem"
+    },
+    "finding": {
+      "en": "The source is an obfuscated public sample; placeholder values and internal inconsistencies remain.",
+      "pt": "A fonte é uma amostra pública ofuscada; valores substitutos e inconsistências internas permanecem."
+    },
+    "action": {
+      "en": "Use this model as an analytics pattern, then reconcile revenue and identities against a production backend.",
+      "pt": "Use este modelo como padrão analítico e depois reconcilie receita e identidades com o backend de produção."
+    }
+  }
+]

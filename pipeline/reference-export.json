@@ -1,0 +1,45 @@
+{
+  "source": "Google GA4 public ecommerce sample",
+  "builtAt": "2026-09-14",
+  "period": "2020-11-01 — 2021-01-31",
+  "provenance": {
+    "growth_sessions": {
+      "source": "bigquery-public-data.ga4_obfuscated_sample_ecommerce via signalpath-analytics.signalpath.mart_growth_sessions",
+      "load": "BigQuery export 2026-09-14",
+      "sha256": "339ff33873dab0f18b85e0553221cc564573ba8d6238ab90d2abcbb4312a6939"
+    },
+    "growth_products": {
+      "source": "bigquery-public-data.ga4_obfuscated_sample_ecommerce via signalpath-analytics.signalpath.mart_growth_products",
+      "load": "BigQuery export 2026-09-14",
+      "sha256": "87a6882cb9e7152f96b46e6f6331cb5326ec51d7d010394e3ac18bc445ae8537"
+    }
+  },
+  "funnelDetail": [
+    {
+      "stage": "session_start",
+      "users": 267116,
+      "reach_pct": 99.1
+    },
+    {
+      "stage": "view_item",
+      "users": 61252,
+      "reach_pct": 22.7
+    },
+    {
+      "stage": "add_to_cart",
+      "users": 12545,
+      "reach_pct": 4.7
+    },
+    {
+      "stage": "begin_checkout",
+      "users": 9715,
+      "reach_pct": 3.6
+    },
+    {
+      "stage": "purchase",
+      "users": 4419,
+      "reach_pct": 1.6
+    }
+  ],
+  "funnelScope": "Archived full-history independent event audiences. The published marts cannot reverify intermediate stages; filtering does not change this reference."
+}
