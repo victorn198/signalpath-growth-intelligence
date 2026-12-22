@@ -8,7 +8,7 @@
 | Journey Evidence | Which event audiences are closest to purchase? | Independent event reach and purchaser behavior | Prioritize instrumentation and journey hypotheses |
 | Acquisition Quality | Which channels bring purchasers, not only reach? | Channel conversion, purchaser count and revenue | Compare channel quality before reallocating budget |
 | Product Performance | Which products contribute value and concentration? | Item revenue, purchasers and product mix | Prioritize merchandising investigation |
-| Repeat Behavior | What repeat-purchase evidence exists? | Purchase-frequency groups and revenue contribution | Define retention hypotheses without claiming cohorts |
+| Repeat Behavior | How many observed users were active on another day within the selected scope? | Distinct active days per user, daily returning users and device mix | Investigate repeat engagement without claiming repeat purchases or acquisition cohorts |
 | Data Trust | What can the source support? | Grain, coverage, reconciliation and limitations | Prevent unsupported use of the dashboard |
 
 ## Visual and analytical rules
