@@ -98,8 +98,8 @@ test('the last selection wins and mixed filters retain the authoritative item re
   }
   await expect(page.locator('.metric-card strong').nth(1)).toHaveText('26,355')
   await expect(page.locator('.scope-caption')).toContainText('2021-01-25')
-  await page.getByLabel('Channel', { exact: true }).selectOption('direct')
-  await page.getByLabel('Device', { exact: true }).selectOption('mobile')
+  await page.getByRole('combobox', { name: 'Channel', exact: true }).selectOption('direct')
+  await page.getByRole('combobox', { name: 'Device', exact: true }).selectOption('mobile')
   await expect(page.locator('.metric-card strong').nth(1)).toHaveText('2,346')
   await expect(page.locator('.metric-card strong').last()).toHaveText('$387')
 })
