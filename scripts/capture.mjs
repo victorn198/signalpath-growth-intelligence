@@ -21,6 +21,15 @@ try {
       await page.locator('.chart-viewport canvas, .chart-viewport svg').first().waitFor()
       if (await page.locator('.query-error').count()) throw new Error('No analytical result: ' + title)
       await page.evaluate(() => document.fonts.ready.then(() => undefined))
+      if (target === 'en/executive-growth.png' || target === 'pt/overview.png' || target === 'mobile.png') {
+        // Compare the actual published figure across locales before replacing a recruiter-facing image.
+        const values = await page.locator('.metric-card strong').allTextContents()
+        const number = text => Number(text.replace(/[^0-9]/g, ''))
+        if (number(values[0] ?? '') !== 92825 || number(values[1] ?? '') !== 116075 ||
+            number(values.at(-2) ?? '') !== 1103 || number(values.at(-1) ?? '') !== 56324) {
+          throw new Error('Executive preview does not match the published 30-day scope: ' + target)
+        }
+      }
       const dest = join(stage, target)
       await mkdir(dirname(dest), { recursive: true })
       await page.screenshot({ path: dest, fullPage: true, animations: 'disabled' })
