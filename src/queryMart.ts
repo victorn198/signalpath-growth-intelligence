@@ -1,3 +1,4 @@
+import { QueryScheduler } from './queryScheduler'
 import type { BreakdownRow, SeriesPoint } from './types'
 
 export type FilterState = { channel: string; device: string; country: string; period: '7' | '30' | 'all' }
@@ -70,21 +71,11 @@ export function buildMartQueries(filters: FilterState, pageId: string, drillPath
   return { current: metric('current'), previous: metric('previous'), productCurrent: productMetric('current'), productPrevious: productMetric('previous'), trend, breakdown, detail, bounds: `with ${bounds} select strftime(current_start,'%Y-%m-%d') current_start,strftime(current_end,'%Y-%m-%d') current_end,strftime(previous_start,'%Y-%m-%d') previous_start,strftime(previous_end,'%Y-%m-%d') previous_end,comparison_available from ranges`, dimension: pageId === 'products' ? 'product_type' : dimension, canDrill: pageId !== 'products' && drillPath.length < hierarchy.length - 1 }
 }
 
-let queryQueue: Promise<void> = Promise.resolve()
-const resultCache = new Map<string, MartResult>()
-export function queryMart(filters: FilterState, pageId: string, drillPath: DrillItem[] = []): Promise<MartResult> {
+// Six workspaces across four recent scopes. A long-running tab stays bounded.
+const scheduler = new QueryScheduler<MartResult>(24)
+export function queryMart(filters: FilterState, pageId: string, drillPath: DrillItem[] = [], signal?: AbortSignal): Promise<MartResult> {
   const key = JSON.stringify([filters, pageId, drillPath])
-  const cached = resultCache.get(key)
-  if (cached) return Promise.resolve(cached)
-  const result = queryQueue.then(async () => {
-    const existing = resultCache.get(key)
-    if (existing) return existing
-    const value = await runQuery(filters, pageId, drillPath)
-    resultCache.set(key, value)
-    return value
-  })
-  queryQueue = result.then(() => undefined, () => undefined)
-  return result
+  return scheduler.run(key, () => runQuery(filters, pageId, drillPath), signal)
 }
 async function runQuery(filters: FilterState, pageId: string, drillPath: DrillItem[]): Promise<MartResult> {
   const con = await connection()

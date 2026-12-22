@@ -19,7 +19,17 @@ export default function App() {
   useEffect(() => { fetch('./data/dashboard.json').then(r => { if (!r.ok) throw new Error('Metadata unavailable'); return r.json() }).then(setData).catch(() => setLoadError(true)) }, [])
   useEffect(() => { localStorage.setItem('signalpath-lang', lang); document.documentElement.lang = lang === 'pt' ? 'pt-BR' : 'en' }, [lang])
   useEffect(() => { window.scrollTo({ top: 0, left: 0, behavior: 'auto' }) }, [pageId])
-  useEffect(() => { let active=true; setMart(null); setQueryState('loading'); queryMart(filters,pageId,drillPath).then(result=>{if(active){setMart(result);setQueryState('ready')}}).catch(error=>{console.error(error);if(active)setQueryState('error')});return()=>{active=false} }, [filters.channel, filters.device, filters.country, filters.period, pageId, drillPath])
+  useEffect(() => {
+    const controller = new AbortController()
+    setMart(null)
+    setQueryState('loading')
+    queryMart(filters, pageId, drillPath, controller.signal).then(result => {
+      if (!controller.signal.aborted) { setMart(result); setQueryState('ready') }
+    }).catch(error => {
+      if (!controller.signal.aborted) { console.error(error); setQueryState('error') }
+    })
+    return () => controller.abort()
+  }, [filters.channel, filters.device, filters.country, filters.period, pageId, drillPath])
   if (!data) return <main className="loading" role={loadError ? 'alert' : 'status'}>{loadError ? 'SignalPath metadata could not be loaded. Reload to retry.' : <><Activity className="spin" /> Loading SignalPath...</>}</main>
   const page = data.pages.find(p => p.id === pageId) ?? data.pages[0]
   const pageTitle=page.id==='funnel'?{en:'Journey Evidence',pt:'Evidência de Jornada'}:page.title
