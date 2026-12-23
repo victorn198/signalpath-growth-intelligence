@@ -19,15 +19,15 @@ const number = (value: number, format: Metric['format'], lang: Lang) => {
   return new Intl.NumberFormat(locale, { maximumFractionDigits: format === 'decimal' ? 1 : 0, notation: value > 999999 ? 'compact' : 'standard' }).format(value)
 }
 
-export function MetricCard({ metric, lang, prior, comparisonAvailable = true }: { metric: Metric; lang: Lang; prior: string; comparisonAvailable?: boolean }) {
+export function MetricCard({ metric, lang, prior, comparisonAvailable = true, undefinedValue = false }: { metric: Metric; lang: Lang; prior: string; comparisonAvailable?: boolean; undefinedValue?: boolean }) {
   const hasBase = metric.previous !== 0
   const delta = hasBase ? (metric.value - metric.previous) / Math.abs(metric.previous) : 0
   const good = metric.improvement === 'up' ? delta >= 0 : delta <= 0
   const Icon = delta >= 0 ? ArrowUpRight : ArrowDownRight
   return <article className="metric-card">
     <div className="metric-label"><span>{metric.label[lang]}</span><Database size={15} aria-hidden="true" /></div>
-    <strong>{number(metric.value, metric.format, lang)}</strong>
-    {comparisonAvailable && hasBase ? <div className={`delta ${delta===0?'neutral':good ? 'good' : 'bad'}`}><Icon size={15} aria-hidden="true" /><span><span className="sr-only">{delta===0?(lang==='pt'?'Sem mudança: ':'Unchanged: '):delta>0?(lang==='pt'?'Aumento: ':'Increase: '):(lang==='pt'?'Queda: ':'Decrease: ')}</span>{number(Math.abs(delta), 'percent', lang)}</span><small>{prior}</small></div> : <div className="delta neutral"><span>{comparisonAvailable ? (lang==='pt'?'base anterior zero':'prior base zero') : '—'}</span><small>{prior}</small></div>}
+    <strong>{undefinedValue ? '—' : number(metric.value, metric.format, lang)}</strong>
+    {!undefinedValue && comparisonAvailable && hasBase ? <div className={`delta ${delta===0?'neutral':good ? 'good' : 'bad'}`}><Icon size={15} aria-hidden="true" /><span><span className="sr-only">{delta===0?(lang==='pt'?'Sem mudança: ':'Unchanged: '):delta>0?(lang==='pt'?'Aumento: ':'Increase: '):(lang==='pt'?'Queda: ':'Decrease: ')}</span>{number(Math.abs(delta), 'percent', lang)}</span><small>{prior}</small></div> : <div className="delta neutral"><span>{undefinedValue ? (lang==='pt'?'sem usuários':'no observed users') : comparisonAvailable ? (lang==='pt'?'base anterior zero':'prior base zero') : '—'}</span><small>{prior}</small></div>}
   </article>
 }
 

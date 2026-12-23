@@ -1,5 +1,8 @@
 # SignalPath dashboard guide
 
+[Read the complete stakeholder metric guide](METRIC_RULES.md).
+
+
 ## Why this case exists
 
 SignalPath was designed for a Product Growth team that needs to distinguish traffic growth from qualified behavior. GA4 was chosen because event analytics is common in digital products and because its event, session, user, item, and purchase grains force the analyst to solve realistic attribution and revenue-reconciliation problems.

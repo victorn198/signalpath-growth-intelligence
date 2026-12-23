@@ -1,5 +1,8 @@
 # Guia do dashboard SignalPath
 
+[Guia completo de métricas para quem usa o painel](METRIC_RULES.pt-BR.md).
+
+
 ## Por que este case existe
 
 O SignalPath foi desenhado para uma equipe de Produto e Growth separar crescimento de tráfego de comportamento qualificado. O GA4 foi escolhido porque análises por evento são comuns em produtos digitais e porque as granularidades de evento, sessão, usuário, item e compra exigem resolver problemas reais de atribuição e reconciliação de receita.

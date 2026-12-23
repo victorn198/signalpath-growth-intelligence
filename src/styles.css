@@ -57,3 +57,16 @@
 
 .sr-only { position:absolute; width:1px; height:1px; padding:0; overflow:hidden; clip-path:inset(50%); white-space:nowrap; }
 @media (max-width:640px) { .topbar nav::-webkit-scrollbar { display:block; height:4px; } }
+
+/* A collapsed guide keeps the initial KPI scan short on narrow screens. */
+.methodology{margin:.6rem 0 1.1rem;border:1px solid #c7d3e3;border-radius:10px;background:#fff;color:#24354b}
+.methodology summary{cursor:pointer;padding:.7rem 1rem;min-height:44px;font-weight:650}
+.methodology summary:focus-visible,.methodology a:focus-visible{outline:3px solid #245ec8;outline-offset:2px}
+.method-body{padding:0 1rem 1rem;max-width:84ch;line-height:1.55}
+.method-body h2{font-size:1.15rem}
+.method-rule{border-top:1px solid #dbe3ee}
+.method-rule summary{padding:.65rem 0}
+.method-rule dl{margin:0 0 1rem;overflow-wrap:anywhere}
+.method-rule dt{font-weight:700;font-size:.85rem;color:#34445d;margin-top:.65rem}
+.method-rule dd{margin:0}
+.method-rule a{display:inline-block;margin-right:.85rem;color:#23599b;text-decoration:underline}

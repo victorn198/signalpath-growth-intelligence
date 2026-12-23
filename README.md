@@ -1,5 +1,8 @@
 # SignalPath Growth Intelligence
 
+[Read the calculation, scope, exceptions and worked example for every KPI](docs/METRIC_RULES.md).
+
+
 [Live demo](https://signalpath-growth-intelligence.pages.dev/) · [Português](README.pt-BR.md) · [Analysis readout](docs/ANALYSIS_READOUT.md)
 
 Which product category should a growth team investigate next? In the final 30 days of the public Google Merchandise Store sample, apparel generated **$29,458 of $56,324 in item revenue (52.3%)**. Open Product Performance and compare that mix across channels or devices. This is a historical portfolio case, not evidence of a campaign's impact.

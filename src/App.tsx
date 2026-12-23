@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Activity, ChevronDown, ChevronUp, ExternalLink, Languages, RotateCcw, Route, Sparkles } from 'lucide-react'
 import { BarChart, DataGrid, DecisionNote, MetricCard, TrendChart } from './components'
 import { ui } from './i18n'
+import { Methodology } from './Methodology'
 import { MartVerifier } from './MartVerifier'
 import { queryMart, type DrillItem, type MartResult } from './queryMart'
 import { largestStageLeak, PageInsight } from './innovation'
@@ -119,7 +120,8 @@ export default function App() {
       {queryState==='error'&&<div className="query-error" role="alert">{lang==='pt'?'Não foi possível consultar os dados. Nenhum número de referência foi substituído pelo recorte. Restaure a visão para tentar novamente.':'Data could not be queried. No baseline figures are shown as filtered results. Restore the view to retry.'}</div>}
       {queryState==='ready'&&mart&&<>
       <p className="scope-caption"><b>{mart.context.currentStart} — {mart.context.currentEnd}</b> · {comparisonAvailable ? `${lang==='pt'?'comparado com':'compared with'} ${mart.context.previousStart} — ${mart.context.previousEnd}` : (lang==='pt'?'histórico completo, sem baseline':'complete history, no baseline')}</p>
-      <section className="metrics">{metrics.map(metric => <MetricCard key={metric.id} metric={metric} lang={lang} prior={comparisonLabel} comparisonAvailable={comparisonAvailable} />)}</section>
+      <section className="metrics">{metrics.map(metric => <MetricCard key={metric.id} metric={metric} lang={lang} prior={comparisonLabel} comparisonAvailable={comparisonAvailable} undefinedValue={metric.format==='percent' && mart.current.users===0} />)}</section>
+      <Methodology lang={lang} mart={mart}/>
       {mart.current.users===0?<div className="empty-state" role="status">{lang==='pt'?'Sem observações neste recorte. Altere os filtros.':'No observations in this scope. Change the filters.'}</div>:<>
       <section className="decision-strip"><DecisionNote title={t.finding}>{finding}</DecisionNote><DecisionNote title={t.action} action>{action}</DecisionNote></section>
       <section className="analysis-grid"><article className="panel wide"><div className="panel-title"><h2>{page.trendTitle[lang]}</h2><span>{lang==='pt'?'Comparação temporal':'Time comparison'}</span></div><TrendChart data={trend} lang={lang} /></article><article className="panel"><div className="panel-title"><h2>{displayedBreakdownTitle}</h2><span>{mart.context.canDrill?(lang==='pt'?'Escolha um segmento para detalhar':'Choose a segment to drill down'):(comparisonAvailable?(lang==='pt'?'Período selecionado vs. anterior':'Selected vs. prior period'):(lang==='pt'?'Todo o histórico':'All history'))}</span></div>{breakdownSupportsDrill&&<div className="drillbar"><span>{lang==='pt'?'Caminho':'Path'}: <b>{mart?.context.dimension??'channel'}</b>{drillPath.map(item=><i key={`${item.dimension}-${item.value}`}> / {item.value}</i>)}</span><div><button disabled={!drillPath.length} onClick={()=>setDrillPath(path=>path.slice(0,-1))}><ChevronUp/>{lang==='pt'?'Voltar nível':'Drill up'}</button><button disabled={!drillPath.length} onClick={()=>setDrillPath([])}><RotateCcw/>{lang==='pt'?'Início':'Reset'}</button></div></div>}<BarChart data={displayedBreakdown} lang={lang} onSelect={mart.context.canDrill?drill:undefined}/></article></section>

@@ -1,0 +1,477 @@
+{
+  "scope": [
+    "Unless explicitly marked archived, measures use the current inclusive date range, channel, device, country and drill selections. The 7- and 30-day windows end at the global last session date even when a segment is empty. Prior is the immediately preceding complete window; full history has no prior.",
+    "Exceto quando marcadas como arquivadas, as métricas usam a janela inclusiva, canal, dispositivo, país e detalhamento atuais. Janelas de 7 e 30 dias terminam na última data global de sessões, mesmo em segmentos vazios. A comparação usa a janela completa imediatamente anterior; o histórico não tem comparação."
+  ],
+  "limits": [
+    "Worked examples use unfiltered 2021-01-02 to 2021-01-31 unless marked full history. Sources: the obfuscated Google GA4 ecommerce sample, published as two aggregated Parquets; original event IDs and identifiable transaction records are not available here.",
+    "Salvo indicação de histórico completo, os exemplos usam 02/01/2021 a 31/01/2021 sem filtros. Fontes: amostra de e-commerce ofuscada do Google GA4, publicada em dois Parquets agregados; os IDs de eventos e os registros identificáveis de transações não estão disponíveis aqui."
+  ],
+  "rules": [
+    {
+      "id": "users",
+      "name": [
+        "Observed users",
+        "Usuários observados"
+      ],
+      "grain": [
+        "One observed user ID in the selected session records.",
+        "Um ID de usuário observado nos registros de sessão do recorte."
+      ],
+      "formula": [
+        "Count distinct user_id; people IDs, not sessions.",
+        "Contagem distinta de user_id; IDs, não sessões."
+      ],
+      "boundary": [
+        "Null IDs excluded. Not the GA4 engaged/active-user metric or verified people across devices.",
+        "Exclui IDs nulos. Não é a métrica de usuários ativos/engajados do GA4 nem identifica a pessoa entre dispositivos."
+      ],
+      "example": [
+        "92,825 observed IDs in 30 days.",
+        "92.825 IDs observados em 30 dias."
+      ],
+      "sources": [
+        "sessions",
+        "query"
+      ]
+    },
+    {
+      "id": "sessions",
+      "name": [
+        "Distinct sessions",
+        "Sessões distintas"
+      ],
+      "grain": [
+        "One user–session pair in the window, even across days.",
+        "Um par usuário–sessão na janela, mesmo quando aparece em vários dias."
+      ],
+      "formula": [
+        "Count distinct (user_id, session_id). Unit: sessions.",
+        "Contagem distinta de (user_id, session_id). Unidade: sessões."
+      ],
+      "boundary": [
+        "Exclude either key when null; never count storage rows as visits.",
+        "Exclui pares com qualquer chave nula; as linhas armazenadas não são visitas."
+      ],
+      "example": [
+        "116,075 sessions from 116,307 session-mart rows.",
+        "116.075 sessões em 116.307 linhas do mart de sessões."
+      ],
+      "sources": [
+        "sessions",
+        "query"
+      ]
+    },
+    {
+      "id": "purchasers",
+      "name": [
+        "Purchasers",
+        "Compradores"
+      ],
+      "grain": [
+        "Distinct observed users with at least one purchased=true record.",
+        "Usuários distintos com ao menos um registro purchased=true."
+      ],
+      "formula": [
+        "Count distinct flagged user_id; unit: buyer IDs.",
+        "Conta user_id distinto com marcação; unidade: IDs de comprador."
+      ],
+      "boundary": [
+        "Ignore null user IDs; multiple purchases by one user count once. No legacy purchase counter.",
+        "Exclui IDs nulos; várias compras de um usuário contam uma vez. Não usa o contador legado."
+      ],
+      "example": [
+        "1,057 buyers in 30 days.",
+        "1.057 compradores em 30 dias."
+      ],
+      "sources": [
+        "sessions",
+        "query"
+      ]
+    },
+    {
+      "id": "purchasingSessions",
+      "name": [
+        "Purchasing sessions",
+        "Sessões com compra"
+      ],
+      "grain": [
+        "One distinct qualifying user–session pair per window.",
+        "Um par usuário–sessão distinto com compra na janela."
+      ],
+      "formula": [
+        "Count distinct (user_id, session_id) where purchased=true.",
+        "Conta (user_id, session_id) distinto onde purchased=true."
+      ],
+      "boundary": [
+        "Exclude null keys. Not transactions: no usable order IDs in the published marts.",
+        "Exclui chaves nulas. Não representa transações: os marts publicados não têm IDs de pedido utilizáveis."
+      ],
+      "example": [
+        "1,103 purchasing sessions in 30 days; 4,848 over the full 92 days.",
+        "1.103 sessões com compra em 30 dias; 4.848 nos 92 dias completos."
+      ],
+      "sources": [
+        "sessions",
+        "query"
+      ]
+    },
+    {
+      "id": "conversion",
+      "name": [
+        "User conversion",
+        "Conversão de usuários"
+      ],
+      "grain": [
+        "Both populations are distinct users in the same window and segment.",
+        "As duas populações são usuários distintos da mesma janela e segmento."
+      ],
+      "formula": [
+        "100 × purchasers / observed users (%).",
+        "100 × compradores / usuários observados (%)."
+      ],
+      "boundary": [
+        "No denominator: undefined (—). Zero buyers with observed users: 0%. Not sessions or checkout completion.",
+        "Sem denominador: indefinida (—). Sem compradores, mas com usuários: 0%. Não mede sessões nem conclusão de checkout."
+      ],
+      "example": [
+        "1,057 / 92,825 = 1.14%.",
+        "1.057 / 92.825 = 1,14%."
+      ],
+      "sources": [
+        "sessions",
+        "query"
+      ]
+    },
+    {
+      "id": "revenue",
+      "name": [
+        "Item revenue",
+        "Receita de itens"
+      ],
+      "grain": [
+        "All product-mart records in the same dates and segment.",
+        "Todos os registros do mart de produtos nas mesmas datas e segmento."
+      ],
+      "formula": [
+        "Sum of product-mart revenue, in USD; not per order or profit.",
+        "Soma de revenue do mart de produtos, em USD; não é por pedido nem lucro."
+      ],
+      "boundary": [
+        "No rows or non-null amounts: 0. Never add legacy session revenue to item revenue.",
+        "Sem linhas ou valores não nulos: 0. A receita legada de sessões nunca é somada à dos itens."
+      ],
+      "example": [
+        "USD 56,324 in 30 days; Apparel accounts for 29,458 / 56,324 = 52.30%.",
+        "USD 56.324 em 30 dias; Apparel representa 29.458 / 56.324 = 52,30%."
+      ],
+      "sources": [
+        "products",
+        "query"
+      ]
+    },
+    {
+      "id": "productUnits",
+      "name": [
+        "Units & product-order occurrences",
+        "Unidades e ocorrências produto-pedido"
+      ],
+      "grain": [
+        "Product, category, date and acquisition dimensions; product table ranks 20 items by revenue.",
+        "Produto, categoria, data e dimensões de aquisição; tabela ordena até 20 produtos por receita."
+      ],
+      "formula": [
+        "Sum units; separately sum orders per product/category. One basket may appear for several items.",
+        "Soma units; separadamente, soma orders por produto/categoria. Uma cesta pode aparecer em vários produtos."
+      ],
+      "boundary": [
+        "No product rows: 0 units. Do not infer distinct orders, basket size or full-mart totals from the top 20.",
+        "Sem linhas: 0 unidades. Não infira pedidos únicos, tamanho de cesta nem totais do mart pelo top 20."
+      ],
+      "example": [
+        "Full 30-day product mart: 3,368 units and 2,663 product-order occurrences.",
+        "Mart completo dos 30 dias: 3.368 unidades e 2.663 ocorrências produto-pedido."
+      ],
+      "sources": [
+        "products",
+        "query"
+      ]
+    },
+    {
+      "id": "rows",
+      "name": [
+        "Source events",
+        "Eventos de origem"
+      ],
+      "grain": [
+        "Events represented by all session-day rows; not distinct customers, sessions or storage rows.",
+        "Eventos representados nas linhas sessão-dia; não são clientes, sessões nem linhas armazenadas."
+      ],
+      "formula": [
+        "Sum(events) from session mart; unit: source events.",
+        "Soma events no mart de sessões; unidade: eventos de origem."
+      ],
+      "boundary": [
+        "No rows: 0. Quantity represents the archived source, not independent raw-event certification.",
+        "Sem linhas: 0. Quantidade representa a fonte arquivada, não certificação independente dos eventos brutos."
+      ],
+      "example": [
+        "1,188,051 events in 116,307 rows; history: 4,295,584 events in 360,974 rows.",
+        "1.188.051 eventos em 116.307 linhas; histórico: 4.295.584 eventos em 360.974 linhas."
+      ],
+      "sources": [
+        "sessions",
+        "query"
+      ]
+    },
+    {
+      "id": "days",
+      "name": [
+        "Coverage days",
+        "Dias cobertos"
+      ],
+      "grain": [
+        "Dates with at least one scoped session-mart row.",
+        "Datas com ao menos uma linha no mart de sessões do recorte."
+      ],
+      "formula": [
+        "Count distinct event_date (days present), not window length.",
+        "Conta event_date distinto (dias presentes), não o tamanho da janela."
+      ],
+      "boundary": [
+        "An empty segment has zero covered days, even though its date window stays fixed.",
+        "Segmento vazio tem zero dias cobertos, mesmo com janela fixa."
+      ],
+      "example": [
+        "30 dates represented in the default window; 92 in all history.",
+        "30 datas na janela padrão; 92 no histórico."
+      ],
+      "sources": [
+        "sessions",
+        "query"
+      ]
+    },
+    {
+      "id": "returningUsers",
+      "name": [
+        "Multi-day users and daily returns",
+        "Usuários em vários dias e retornos diários"
+      ],
+      "grain": [
+        "One distinct user active on two or more selected dates; segment detail requires both dates in that segment.",
+        "Um usuário distinto ativo em duas ou mais datas do recorte; o detalhe exige ambas no segmento."
+      ],
+      "formula": [
+        "Count users with count(distinct event_date) > 1. Daily series: distinct IDs with date later than their first scoped date.",
+        "Conta usuários com mais de uma event_date distinta. Série diária: IDs distintos depois da primeira data no recorte."
+      ],
+      "boundary": [
+        "Ignore null IDs and visits before the window. The first trend day is zero; summing the series counts returning user-days, not people.",
+        "Exclui IDs nulos e visitas anteriores à janela. A série começa em zero; a soma mede usuários-dia recorrentes, não pessoas."
+      ],
+      "example": [
+        "8,046 returning users; first day of this window = 0 returning user-days.",
+        "8.046 usuários recorrentes; primeiro dia da janela = 0 usuários-dia recorrentes."
+      ],
+      "sources": [
+        "sessions",
+        "query"
+      ]
+    },
+    {
+      "id": "return",
+      "name": [
+        "Multi-day rate and return gap",
+        "Taxa de recorrência e diferença de retorno"
+      ],
+      "grain": [
+        "All observed users in the same date and segment scope.",
+        "Todos os usuários observados nas mesmas datas e segmento."
+      ],
+      "formula": [
+        "100 × multi-day users / observed users. Single-day = users − multi-day; gap = 100% − rate. Reach per returner = users / multi-day.",
+        "100 × recorrentes / observados. Dia único = usuários − recorrentes; diferença = 100% − taxa. Alcance por recorrente = usuários / recorrentes."
+      ],
+      "boundary": [
+        "Undefined ratio (—) at denominator zero. Within-window activity, not repeat buying, churn or cohort retention.",
+        "Razão indefinida (—) com denominador zero. Atividade na janela, não recompra, churn ou retenção de coorte."
+      ],
+      "example": [
+        "8,046 / 92,825 = 8.67%; 84,779 users appeared on one day only.",
+        "8.046 / 92.825 = 8,67%; 84.779 usuários apareceram em apenas um dia."
+      ],
+      "sources": [
+        "sessions",
+        "query",
+        "lenses"
+      ]
+    },
+    {
+      "id": "funnel",
+      "name": [
+        "Archived journey reach & gaps",
+        "Alcance arquivado da jornada e diferenças"
+      ],
+      "grain": [
+        "Independent audience per event in the full source (2020-11-01 to 2021-01-31), NOT the filtered population.",
+        "Audiência independente de cada evento na fonte completa (01/11/2020 a 31/01/2021), NÃO a população filtrada."
+      ],
+      "formula": [
+        "Stage users and reach_pct are archived as supplied. Adjacent gap = absolute count difference; relative gap = 100 × gap / earlier count.",
+        "Usuários e reach_pct vêm do arquivo original. Diferença adjacente = diferença absoluta das contagens; relativa = 100 × diferença / contagem anterior."
+      ],
+      "boundary": [
+        "Exact original reach denominator is not archived. Do not substitute filtered users or infer ordered drop-off. Earlier count zero: relative gap undefined.",
+        "O denominador exato do percentual original não foi arquivado. Não substitua por usuários filtrados nem infira abandono sequencial. Base anterior zero: diferença relativa indefinida."
+      ],
+      "example": [
+        "Session start 267,116 vs product view 61,252: gap 205,864 (77.07%). Archived reach: 99.1% vs 22.7%.",
+        "Início 267.116 vs visualização 61.252: diferença de 205.864 (77,07%). Alcance arquivado: 99,1% vs 22,7%."
+      ],
+      "sources": [
+        "reference",
+        "lenses"
+      ]
+    },
+    {
+      "id": "efficiency",
+      "name": [
+        "Journey efficiency",
+        "Eficiência da jornada"
+      ],
+      "grain": [
+        "Same dates and dimensions across both marts. Ratios are descriptive.",
+        "Mesmas datas e dimensões nos dois marts. Razões descritivas."
+      ],
+      "formula": [
+        "Sessions / users; purchasing sessions / buyers; item revenue / purchasing sessions (USD per session).",
+        "Sessões / usuários; sessões com compra / compradores; receita de itens / sessões com compra (USD por sessão)."
+      ],
+      "boundary": [
+        "A zero denominator gives no average (—); not average order value or causal revenue attribution.",
+        "Denominador zero não fornece média (—); não é ticket por pedido nem atribuição causal."
+      ],
+      "example": [
+        "116,075 / 92,825 = 1.25 sessions/user; 1,103 / 1,057 = 1.04 sessions/buyer; USD 56,324 / 1,103 = 51.06.",
+        "116.075 / 92.825 = 1,25 sessões/usuário; 1.103 / 1.057 = 1,04 sessões/comprador; USD 56.324 / 1.103 = 51,06."
+      ],
+      "sources": [
+        "sessions",
+        "products",
+        "lenses"
+      ]
+    },
+    {
+      "id": "checks",
+      "name": [
+        "Data trust & reconciliation",
+        "Confiança e reconciliação"
+      ],
+      "grain": [
+        "Diagnostics on the same dates: session-day rows vs product records.",
+        "Diagnósticos nas mesmas datas: linhas sessão-dia e registros de produto."
+      ],
+      "formula": [
+        "Discrepancy = sum(session revenue) − sum(item revenue), USD. Unflagged counter = sum(purchases) where purchased=false. Readiness: both events and days > 0.",
+        "Divergência = soma(receita de sessões) − soma(receita de itens), USD. Contador sem marca = soma(purchases) onde purchased=false. Prontidão: eventos e dias > 0."
+      ],
+      "boundary": [
+        "Legacy session revenue can repeat across dates; inconsistent counter is not orders. A populated window qualifies descriptive use, not raw source certification.",
+        "Receita legada pode repetir entre datas; contador inconsistente não é pedidos. Janela populada permite descrição, não certificação da fonte bruta."
+      ],
+      "example": [
+        "USD 56,375 − USD 56,324 = USD 51. Unflagged counter: 49,402.",
+        "USD 56.375 − USD 56.324 = USD 51. Contador sem marca: 49.402."
+      ],
+      "sources": [
+        "sessions",
+        "products",
+        "query"
+      ]
+    },
+    {
+      "id": "comparison",
+      "name": [
+        "Period change, indexes & variability",
+        "Variação temporal, índices e dispersão"
+      ],
+      "grain": [
+        "KPI cards compare equal complete adjacent periods; trends include every calendar date, zero-filled when there are no records.",
+        "Cards comparam períodos adjacentes completos e iguais; os gráficos incluem todas as datas, com zero quando não há registro."
+      ],
+      "formula": [
+        "Relative change = 100 × (current − prior) / abs(prior). Index = 100 × day / day one. Daily change uses previous day. Mean = sum / calendar days; CV = population standard deviation / mean.",
+        "Variação relativa = 100 × (atual − anterior) / abs(anterior). Índice = 100 × dia / dia inicial. Variação diária usa o dia anterior. Média = soma / dias no calendário; CV = desvio padrão populacional / média."
+      ],
+      "boundary": [
+        "No comparison for history or zero baseline; stability is descriptive, not anomaly detection. First-to-last change needs at least two points and a nonzero first point.",
+        "Sem comparação no histórico ou com base zero; estabilidade é descritiva, não detecção de anomalias. Primeiro ao último requer dois pontos e início não zero."
+      ],
+      "example": [
+        "30-day users: (92,825 − 99,543) / 99,543 = −6.75%.",
+        "Usuários em 30 dias: (92.825 − 99.543) / 99.543 = −6,75%."
+      ],
+      "sources": [
+        "sessions",
+        "charts",
+        "lenses"
+      ]
+    },
+    {
+      "id": "ranking",
+      "name": [
+        "Segment rankings and concentration",
+        "Ranking de segmentos e concentração"
+      ],
+      "grain": [
+        "Group by displayed channel/device/country, or product category. A user can belong to multiple groups.",
+        "Agrupa por canal/dispositivo/país exibido ou categoria de produto. Um usuário pode estar em vários grupos."
+      ],
+      "formula": [
+        "Share = group / sum(all groups), top 3 = sum(top three) / total; share change in percentage points. Conversion/return ranking sorts rate descending; drivers rank top 4 by absolute current − prior.",
+        "Participação = grupo / soma de todos; top 3 = soma dos três maiores / total; variação em pontos percentuais. Ranking de conversão/retorno por taxa decrescente; 4 maiores variações absolutas atual − anterior."
+      ],
+      "boundary": [
+        "Bars show up to 8; denominator includes all. Rate ranking: ≥100 users, plus ≥5 buyers for conversion; no eligible sample = no ranking. Not exclusive attribution.",
+        "Barras mostram até 8, mas o denominador usa todos. Ranking da taxa exige ≥100 usuários e ≥5 compradores para conversão; sem amostra elegível não há ranking. Não representa atribuição exclusiva."
+      ],
+      "example": [
+        "Apparel: USD 29,458 / all USD 56,324 = 52.30%. A segment with 100 users and 4 buyers has a rate, but is not ranked for conversion.",
+        "Apparel: USD 29.458 / total USD 56.324 = 52,30%. Com 100 usuários e 4 compradores a taxa existe, mas fica fora do ranking de conversão."
+      ],
+      "sources": [
+        "products",
+        "query",
+        "lenses",
+        "charts"
+      ]
+    },
+    {
+      "id": "scenarios",
+      "name": [
+        "What-if scenarios",
+        "Simulações"
+      ],
+      "grain": [
+        "Slider uplift 1–30%, applied to the selected baseline; no new observations.",
+        "Aumento de 1–30% sobre a base selecionada; não cria observações."
+      ],
+      "formula": [
+        "Conversion/return: simulated count = min(users, base × (1+uplift)); increment = simulated − base. Journey revenue and sessions scale with relative buyer growth. Acquisition scales buyers/revenue linearly; products add leader revenue × uplift to total.",
+        "Conversão/retorno: simulado = mín(usuários, base × (1+aumento)); incremento = simulado − base. Receita e sessões da jornada acompanham a variação de compradores. Aquisição escala compradores/receita linearmente; produtos somam receita do líder × aumento ao total."
+      ],
+      "boundary": [
+        "Holds mix and revenue per purchaser fixed. No causal or forecast claim; returning-user scenarios do not predict future retention.",
+        "Mantém mix e receita por comprador constantes. Não prova causalidade nem prevê resultados ou retenção futura."
+      ],
+      "example": [
+        "Apparel +10%: USD 29,458 × 0.10 = USD 2,945.80 incremental; simulated total USD 59,269.80.",
+        "Apparel +10%: USD 29.458 × 0,10 = USD 2.945,80 adicionais; total simulado USD 59.269,80."
+      ],
+      "sources": [
+        "products",
+        "lenses"
+      ]
+    }
+  ]
+}

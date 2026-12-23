@@ -1,5 +1,8 @@
 # SignalPath Growth Intelligence
 
+[Veja o cálculo, o recorte, os limites e um exemplo de cada métrica](docs/METRIC_RULES.pt-BR.md).
+
+
 [Demo pública](https://signalpath-growth-intelligence.pages.dev/) · [English](README.md) · [Leitura dos resultados](docs/ANALYSIS_READOUT.pt-BR.md)
 
 Qual categoria merece uma investigação comercial? Nos últimos 30 dias da amostra pública da Google Merchandise Store, vestuário gerou **US$ 29.458 de US$ 56.324 em receita de itens (52,3%)**. Em Desempenho de Produtos, compare esse mix por canal ou dispositivo. O estudo usa dados históricos; não mede o impacto de uma campanha real.

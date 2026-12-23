@@ -1,5 +1,8 @@
 # Metric catalog
 
+[Stakeholder guide with worked examples](METRIC_RULES.md).
+
+
 | Metric | Grain | Definition |
 |---|---|---|
 | Observed users | User / window | Distinct `user_id` with at least one event; not GA4's engagement-based Active users definition |

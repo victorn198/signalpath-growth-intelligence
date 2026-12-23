@@ -9,3 +9,5 @@
 **Check.** With Python and npm dependencies installed, run `python -m pytest -q tests/test_query_contracts.py` (executes the browser's actual SQL), `npm test` and `npm run build`. For navigation or layout also use `npm run test:e2e` against the built site in [Chromium](../../../playwright.config.ts); use the [browser checks](../../DASHBOARD_QUALITY_REVIEW.md) for setup and expected values. Record the affected page/filter and observed result in the PR; report skipped checks as skipped.
 
 **Runtime/publication.** For production testing, use the [static release guide](../../STATIC_RELEASE.md). The exact public data, local worker, module and signed Parquet reader are checked by the [release guard](../../../scripts/check-static-release.mjs). A build does not publish.
+
+For stakeholder-visible rule changes, update `docs/metric-rules.json`, consumed by the dashboard, and regenerate both guides with `python scripts/render-methodology.py`. The data contract, guide parity, and real browser journey must pass.
