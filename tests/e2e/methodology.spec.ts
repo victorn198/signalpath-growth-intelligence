@@ -60,10 +60,10 @@ test('rendered figures reconcile to independent, adversarial source events and U
     const rawReadout=async(id:string)=>{const row=guide.locator('[data-rule="'+id+'"]');await row.locator('summary').click();return row.locator('[data-live]')}
     await expect(await rawReadout('revenue')).toHaveText('USD 17.9')
     await expect(await rawReadout('return')).toHaveText('3 / 5 = 60%')
-    await page.getByLabel('Device',{exact:true}).selectOption('desktop')
+    await page.getByRole('combobox',{name:'Device',exact:true}).selectOption('desktop')
     await expect(cards).toHaveText(['3','4','33.3%','2','$16'])
     // Tablet exists as a filter choice in the release, but has no synthetic events.
-    await page.getByLabel('Device',{exact:true}).selectOption('tablet')
+    await page.getByRole('combobox',{name:'Device',exact:true}).selectOption('tablet')
     await expect(cards).toHaveText(['0','0','—','0','$0'])
   }finally{
     server.closeAllConnections()
