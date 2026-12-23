@@ -2,6 +2,8 @@
 
 [Veja o cálculo, o recorte, os limites e um exemplo de cada métrica](docs/METRIC_RULES.pt-BR.md).
 
+[Quais números têm confirmação independente na fonte](docs/SOURCE_PROOF.md).
+
 
 [Demo pública](https://signalpath-growth-intelligence.pages.dev/) · [English](README.md) · [Leitura dos resultados](docs/ANALYSIS_READOUT.pt-BR.md)
 

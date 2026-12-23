@@ -54,10 +54,10 @@ def main():
     for window, condition in [('all', 'true'), ('last30', 'event_date BETWEEN hi-29 AND hi'), ('previous30', 'event_date BETWEEN hi-59 AND hi-30')]:
         summary[window] = query(window + '_metrics', f'''SELECT '{window}' window_name,
           count(*) mart_rows,count(DISTINCT user_id) users,
-          count(DISTINCT (user_id,session_id)) sessions,
+          count(DISTINCT (user_id,session_id)) FILTER(WHERE user_id IS NOT NULL AND session_id IS NOT NULL) sessions,
           count(DISTINCT concat(user_id,'|',session_id)) concat_sessions,
           count(DISTINCT user_id) FILTER(WHERE purchased=1) purchasers,
-          count(DISTINCT (user_id,session_id)) FILTER (WHERE purchased=1) purchasing_sessions,
+          count(DISTINCT (user_id,session_id)) FILTER (WHERE purchased=1 AND user_id IS NOT NULL AND session_id IS NOT NULL) purchasing_sessions,
           sum(purchases) diagnostic_purchase_counter,sum(revenue) session_revenue,sum(events) events,
           count(DISTINCT event_date) active_days,
           (SELECT sum(revenue) FROM products,bounds WHERE {condition}) product_revenue,
@@ -134,14 +134,24 @@ def main():
                 raw['facts'][kind]['sha256'] = hashlib.file_digest(source, 'sha256').hexdigest()
 
     if all(fact['available'] for fact in raw['facts'].values()):
-        raw['status'] = 'available_recomputed'
+        raw['status'] = 'provided_not_authenticated'
         for window, condition in [('all', 'true'), ('last30', 'event_date::DATE BETWEEN hi-29 AND hi')]:
             query('raw_' + window, f'''SELECT count(*) events,count(DISTINCT user_id) users,
-              count(DISTINCT (user_id,session_id)) sessions,
+              count(DISTINCT (user_id,session_id)) FILTER(WHERE user_id IS NOT NULL AND session_id IS NOT NULL) sessions,
               count(DISTINCT user_id) FILTER(WHERE is_purchase) purchasers,
               count(DISTINCT transaction_id) FILTER(WHERE is_purchase) distinct_orders,
               (SELECT sum(item_revenue) FROM raw_products,bounds WHERE is_purchase AND {condition}) revenue
               FROM raw_events,bounds WHERE {condition}''')
+        raw['differences'] = []
+        for window in ('all','last30'):
+            recomputed = receipts['raw_'+window]['result'][0]
+            mapping = {'events':'events','users':'users','sessions':'sessions','purchasers':'purchasers','revenue':'product_revenue'}
+            for field, public_field in mapping.items():
+                actual = recomputed[field] or 0
+                published = summary[window][public_field] or 0
+                if actual != published:
+                    raw['differences'].append({'window':window,'field':field,'source':actual,'published':published})
+        raw['status'] = 'mismatch' if raw['differences'] else 'matched_provided_cleaned_facts'
     manifest = json.loads((ROOT / 'public/data/mart-manifest.json').read_text(encoding='utf-8'))
     manifest_checks = []
     for mart, table in [('growth_sessions', 'sessions'), ('growth_products', 'products')]:
@@ -157,6 +167,8 @@ def main():
         'product_grain_unique': receipts['product_declared_grain_duplicates']['result'][0]['extra_rows'] == 0,
         'required_identities_present': not any(receipts['identity_nulls']['result'][0].values()),
     }
+    if 'differences' in raw:
+        integrity['provided_facts_match_marts'] = not raw['differences']
     evidence = {'duckdb_version': duckdb.__version__,
                 'assessment': 'passed' if all(integrity.values()) else 'failed',
                 'scope': 'Independent arithmetic on the supplied Parquet marts; no attribution or causal inference.',

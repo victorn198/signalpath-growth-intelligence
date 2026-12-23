@@ -2,6 +2,8 @@
 
 [Read the calculation, scope, exceptions and worked example for every KPI](docs/METRIC_RULES.md).
 
+[What is independently verified (and what is not)](docs/SOURCE_PROOF.md).
+
 
 [Live demo](https://signalpath-growth-intelligence.pages.dev/) · [Português](README.pt-BR.md) · [Analysis readout](docs/ANALYSIS_READOUT.md)
 

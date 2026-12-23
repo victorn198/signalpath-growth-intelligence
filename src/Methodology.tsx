@@ -17,6 +17,9 @@ export function Methodology({lang,mart}:{lang:Lang;mart:MartResult}){
     <summary>{pt?'Como estes números são calculados':'How these numbers are calculated'}</summary>
     {open&&<div className="method-body"><h2>{pt?'Guia de métricas':'Metric guide'}</h2>
       <p>{catalog.scope[i]}</p><p>{catalog.limits[i]}</p>
+      <p><strong>{pt?'O que foi confirmado na origem: ':'What the source independently confirms: '}</strong>
+      {pt?'No histórico completo, o controle publicado pelo Google confirma 4.295.584 eventos, 270.154 usuários e 92 dias. Os outros números foram conferidos nos marts, mas não contra os eventos originais completos.':'Across all history, Google’s published control confirms 4,295,584 events, 270,154 users and 92 days. Other figures have been checked on the marts, not independently against the full original event export.'}
+      {' '}<a href="https://developers.google.com/static/analytics/bigquery/images/gms-query-results.png">{pt?'Ver o controle do Google':'View Google’s control'}</a></p>
       <p><strong>{pt?'Neste recorte':'Current selection'}:</strong> {mart.context.currentStart} → {mart.context.currentEnd}. {pt?'Os exemplos de referência abaixo mantêm as datas indicadas.':'The worked examples below keep their stated dates.'}</p>
       {catalog.rules.map(r=><details className="method-rule" data-rule={r.id} key={r.id}><summary>{r.name[i]}</summary><dl>
         <dt>{pt?'O que conta':'What counts'}</dt><dd>{r.grain[i]}</dd>

@@ -26,6 +26,10 @@ jobs:
           python -m pipeline validate
           python scripts/validate-framework.py
           python -m pytest -q
+      - name: Verify independent Google control, synthetic source lineage and frozen receipt
+        run: |
+          python quality/verify.py --output "$RUNNER_TEMP/signalpath-proof.json"
+          diff -u quality/evidence/verification.json "$RUNNER_TEMP/signalpath-proof.json"
       - run: npm test
       - run: npx playwright install --with-deps chromium
       - name: Test the production build in Chromium

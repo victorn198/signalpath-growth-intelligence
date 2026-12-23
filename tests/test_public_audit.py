@@ -34,3 +34,21 @@ def test_public_audit_works_in_a_clean_clone_without_discovering_neighbor_files(
     assert b"agent-revenue-lab" not in first
     assert run().returncode == 0
     assert path.read_bytes() == first
+
+
+def test_wrong_explicit_facts_fail_instead_of_a_successful_recalculation(tmp_path):
+    import duckdb
+    project = tmp_path / "sample"
+    for d in ["scripts", "docs", "public"]:
+        (project / d).mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(ROOT / "scripts/audit-data.py", project / "scripts/audit-data.py")
+    shutil.copytree(ROOT / "public/data", project / "public/data")
+    with duckdb.connect() as con:
+        con.execute("copy (select date '2021-01-31' event_date, 'x' user_id, 1 session_id, 't' transaction_id, true is_purchase) to ? (format parquet)", [str(tmp_path/'e.parquet')])
+        con.execute("copy (select date '2021-01-31' event_date, 1.23 item_revenue, true is_purchase) to ? (format parquet)", [str(tmp_path/'p.parquet')])
+    cmd = [sys.executable, 'scripts/audit-data.py', '--events', str(tmp_path/'e.parquet'), '--products', str(tmp_path/'p.parquet')]
+    result = subprocess.run(cmd, cwd=project, capture_output=True, text=True)
+    assert result.returncode != 0, "Mismatched raw facts cannot certify a 4,295,584-event snapshot"
+    receipt=json.loads((project/'docs/audit-evidence.json').read_text())
+    assert receipt['assessment']=='failed'
+    assert receipt['raw_sources']['differences']

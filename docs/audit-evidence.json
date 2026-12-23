@@ -20,8 +20,8 @@
       "bytes": 1726
     },
     "scripts/audit-data.py": {
-      "sha256": "424670d4884a139b75f0db7bd8ac832eb0e6bacb1375cfa59e3c65e640e288b2",
-      "bytes": 12525
+      "sha256": "68116e4da2b8cad380ed5bc5a694a63d073a4647eba6507598b43f110bb3b454",
+      "bytes": 13493
     }
   },
   "raw_sources": {
@@ -178,7 +178,7 @@
       ]
     },
     "all_metrics": {
-      "sql": "SELECT 'all' window_name,\n          count(*) mart_rows,count(DISTINCT user_id) users,\n          count(DISTINCT (user_id,session_id)) sessions,\n          count(DISTINCT concat(user_id,'|',session_id)) concat_sessions,\n          count(DISTINCT user_id) FILTER(WHERE purchased=1) purchasers,\n          count(DISTINCT (user_id,session_id)) FILTER (WHERE purchased=1) purchasing_sessions,\n          sum(purchases) diagnostic_purchase_counter,sum(revenue) session_revenue,sum(events) events,\n          count(DISTINCT event_date) active_days,\n          (SELECT sum(revenue) FROM products,bounds WHERE true) product_revenue,\n          (SELECT sum(orders) FROM products,bounds WHERE true) product_order_memberships,\n          (SELECT sum(units) FROM products,bounds WHERE true) product_units\n          FROM sessions,bounds WHERE true",
+      "sql": "SELECT 'all' window_name,\n          count(*) mart_rows,count(DISTINCT user_id) users,\n          count(DISTINCT (user_id,session_id)) FILTER(WHERE user_id IS NOT NULL AND session_id IS NOT NULL) sessions,\n          count(DISTINCT concat(user_id,'|',session_id)) concat_sessions,\n          count(DISTINCT user_id) FILTER(WHERE purchased=1) purchasers,\n          count(DISTINCT (user_id,session_id)) FILTER (WHERE purchased=1 AND user_id IS NOT NULL AND session_id IS NOT NULL) purchasing_sessions,\n          sum(purchases) diagnostic_purchase_counter,sum(revenue) session_revenue,sum(events) events,\n          count(DISTINCT event_date) active_days,\n          (SELECT sum(revenue) FROM products,bounds WHERE true) product_revenue,\n          (SELECT sum(orders) FROM products,bounds WHERE true) product_order_memberships,\n          (SELECT sum(units) FROM products,bounds WHERE true) product_units\n          FROM sessions,bounds WHERE true",
       "result": [
         {
           "window_name": "all",
@@ -225,7 +225,7 @@
       ]
     },
     "last30_metrics": {
-      "sql": "SELECT 'last30' window_name,\n          count(*) mart_rows,count(DISTINCT user_id) users,\n          count(DISTINCT (user_id,session_id)) sessions,\n          count(DISTINCT concat(user_id,'|',session_id)) concat_sessions,\n          count(DISTINCT user_id) FILTER(WHERE purchased=1) purchasers,\n          count(DISTINCT (user_id,session_id)) FILTER (WHERE purchased=1) purchasing_sessions,\n          sum(purchases) diagnostic_purchase_counter,sum(revenue) session_revenue,sum(events) events,\n          count(DISTINCT event_date) active_days,\n          (SELECT sum(revenue) FROM products,bounds WHERE event_date BETWEEN hi-29 AND hi) product_revenue,\n          (SELECT sum(orders) FROM products,bounds WHERE event_date BETWEEN hi-29 AND hi) product_order_memberships,\n          (SELECT sum(units) FROM products,bounds WHERE event_date BETWEEN hi-29 AND hi) product_units\n          FROM sessions,bounds WHERE event_date BETWEEN hi-29 AND hi",
+      "sql": "SELECT 'last30' window_name,\n          count(*) mart_rows,count(DISTINCT user_id) users,\n          count(DISTINCT (user_id,session_id)) FILTER(WHERE user_id IS NOT NULL AND session_id IS NOT NULL) sessions,\n          count(DISTINCT concat(user_id,'|',session_id)) concat_sessions,\n          count(DISTINCT user_id) FILTER(WHERE purchased=1) purchasers,\n          count(DISTINCT (user_id,session_id)) FILTER (WHERE purchased=1 AND user_id IS NOT NULL AND session_id IS NOT NULL) purchasing_sessions,\n          sum(purchases) diagnostic_purchase_counter,sum(revenue) session_revenue,sum(events) events,\n          count(DISTINCT event_date) active_days,\n          (SELECT sum(revenue) FROM products,bounds WHERE event_date BETWEEN hi-29 AND hi) product_revenue,\n          (SELECT sum(orders) FROM products,bounds WHERE event_date BETWEEN hi-29 AND hi) product_order_memberships,\n          (SELECT sum(units) FROM products,bounds WHERE event_date BETWEEN hi-29 AND hi) product_units\n          FROM sessions,bounds WHERE event_date BETWEEN hi-29 AND hi",
       "result": [
         {
           "window_name": "last30",
@@ -272,7 +272,7 @@
       ]
     },
     "previous30_metrics": {
-      "sql": "SELECT 'previous30' window_name,\n          count(*) mart_rows,count(DISTINCT user_id) users,\n          count(DISTINCT (user_id,session_id)) sessions,\n          count(DISTINCT concat(user_id,'|',session_id)) concat_sessions,\n          count(DISTINCT user_id) FILTER(WHERE purchased=1) purchasers,\n          count(DISTINCT (user_id,session_id)) FILTER (WHERE purchased=1) purchasing_sessions,\n          sum(purchases) diagnostic_purchase_counter,sum(revenue) session_revenue,sum(events) events,\n          count(DISTINCT event_date) active_days,\n          (SELECT sum(revenue) FROM products,bounds WHERE event_date BETWEEN hi-59 AND hi-30) product_revenue,\n          (SELECT sum(orders) FROM products,bounds WHERE event_date BETWEEN hi-59 AND hi-30) product_order_memberships,\n          (SELECT sum(units) FROM products,bounds WHERE event_date BETWEEN hi-59 AND hi-30) product_units\n          FROM sessions,bounds WHERE event_date BETWEEN hi-59 AND hi-30",
+      "sql": "SELECT 'previous30' window_name,\n          count(*) mart_rows,count(DISTINCT user_id) users,\n          count(DISTINCT (user_id,session_id)) FILTER(WHERE user_id IS NOT NULL AND session_id IS NOT NULL) sessions,\n          count(DISTINCT concat(user_id,'|',session_id)) concat_sessions,\n          count(DISTINCT user_id) FILTER(WHERE purchased=1) purchasers,\n          count(DISTINCT (user_id,session_id)) FILTER (WHERE purchased=1 AND user_id IS NOT NULL AND session_id IS NOT NULL) purchasing_sessions,\n          sum(purchases) diagnostic_purchase_counter,sum(revenue) session_revenue,sum(events) events,\n          count(DISTINCT event_date) active_days,\n          (SELECT sum(revenue) FROM products,bounds WHERE event_date BETWEEN hi-59 AND hi-30) product_revenue,\n          (SELECT sum(orders) FROM products,bounds WHERE event_date BETWEEN hi-59 AND hi-30) product_order_memberships,\n          (SELECT sum(units) FROM products,bounds WHERE event_date BETWEEN hi-59 AND hi-30) product_units\n          FROM sessions,bounds WHERE event_date BETWEEN hi-59 AND hi-30",
       "result": [
         {
           "window_name": "previous30",
