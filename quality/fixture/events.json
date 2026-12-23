@@ -1,0 +1,14 @@
+[
+ ["2021-01-01","U1",1,"desktop","BR","direct","page_view",null,[]],
+ ["2021-01-25","U1",7,"desktop","BR","direct","view_item",null,[["X","A",8,800.00]]],
+ ["2021-01-26","U1",7,"desktop","BR","direct","purchase","T1",[["X","A",2,10.21],["X","A",1,4.02],["Y","B",1,1.01]]],
+ ["2021-01-26","U1",7,"desktop","BR","direct","purchase","T4",[["W","A",1,0.50]]],
+ ["2021-01-26","U2",7,"mobile","BR","paid","purchase","T2",[["Y","B",1,2.16]]],
+ ["2021-01-27","U2",null,"mobile","BR","paid","page_view",null,[]],
+ ["2021-01-28",null,5,"mobile","US","paid","view_item",null,[["Z","C",1,30.11]]],
+ ["2021-01-29","U3",9,"desktop","US","direct","page_view",null,[]],
+ ["2021-01-30","U3",10,"mobile","US","paid","view_item",null,[]],
+ ["2021-01-31","U1",12,"desktop","BR","direct","purchase","T3",[["Z","C",1,0.00]]],
+ ["2021-01-31","U4",null,"mobile","BR","direct","purchase",null,[]],
+ ["2021-01-31","U5",20,"desktop","BR","direct","page_view",null,[]]
+]

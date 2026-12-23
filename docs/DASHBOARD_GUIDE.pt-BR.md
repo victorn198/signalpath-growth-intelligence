@@ -1,5 +1,8 @@
 # Guia do dashboard SignalPath
 
+[Guia completo de métricas para quem usa o painel](METRIC_RULES.pt-BR.md).
+
+
 ## Por que este case existe
 
 O SignalPath foi desenhado para uma equipe de Produto e Growth separar crescimento de tráfego de comportamento qualificado. O GA4 foi escolhido porque análises por evento são comuns em produtos digitais e porque as granularidades de evento, sessão, usuário, item e compra exigem resolver problemas reais de atribuição e reconciliação de receita.
@@ -16,6 +19,10 @@ React e ECharts oferecem uma interface própria; DuckDB cria marts reproduzívei
 6. Use **Restaurar visão padrão** para voltar ao baseline documentado.
 
 Os filtros globais são **Período**, **Canal**, **Dispositivo** e **País**. A seleção recalcula KPIs e tendências compatíveis por SQL nos marts Parquet compactos. Cada período finito é comparado com a janela imediatamente anterior de mesma duração; o histórico completo não inventa comparação quando não existe uma janela anterior completa.
+
+**Consultar ou compartilhar uma página.** A navegação atualiza o endereço (por exemplo, `?view=products`) e funciona com o botão Voltar. O link abre a página, não uma cópia dos filtros selecionados. No celular, deslize a navegação do relatório na horizontal para acessar todas as páginas.
+
+**Sem mouse.** Abra **Ver valores por dia** abaixo da tendência para ler a série no modo selecionado (valor, índice ou variação). Na divisão por segmentos, abra **Ver valores e detalhar segmento** e ative o nome do segmento. Use **Voltar nível** para retornar. Os botões do cabeçalho ordenam a tabela de detalhe; **Exportar CSV** exporta o resultado completo do recorte na ordem escolhida, não apenas as linhas visíveis.
 
 ## Dicionário de indicadores
 

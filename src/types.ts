@@ -15,11 +15,9 @@ export type PageData = {
   title: Localized
   eyebrow: Localized
   question: Localized
-  metrics: Metric[]
+  metrics: Omit<Metric, 'value' | 'previous'>[]
   trendTitle: Localized
-  trend: SeriesPoint[]
   breakdownTitle: Localized
-  breakdown: BreakdownRow[]
   detailTitle: Localized
   detail: Record<string, string | number>[]
   finding: Localized

@@ -13,7 +13,7 @@ ROOT = Path(__file__).resolve().parents[1]
 def queries():
     script = """
       const ts = await import('typescript'); const fs = await import('node:fs');
-      const source = fs.readFileSync('src/queryMart.ts','utf8');
+      const source = fs.readFileSync('src/martQueries.ts','utf8');
       const js = ts.transpileModule(source,{compilerOptions:{module:ts.ModuleKind.ESNext,target:ts.ScriptTarget.ES2022}}).outputText;
       const {buildMartQueries} = await import('data:text/javascript;base64,'+Buffer.from(js).toString('base64'));
       const result = {};
@@ -53,7 +53,8 @@ def test_current_metrics_reconcile_independently(queries, con):
     actual = run(con, queries['executive_30']['current'])[0]
     expected = run(con, """select count(distinct user_id) users,
         count(distinct user_id) filter(where purchased=1) purchasers,
-        sum(events) as "rows",sum(revenue) revenue,sum(purchases) orders
+        sum(events) as "rows",sum(revenue) revenue,
+        count(distinct (user_id,session_id)) filter(where purchased and user_id is not null and session_id is not null) as purchasingSessions
         from read_parquet('growth.parquet') where event_date>='2021-01-02' and event_date<='2021-01-31'""")[0]
     for key in expected:
         assert actual[key] == pytest.approx(expected[key])
@@ -98,3 +99,44 @@ def test_no_truncated_breakdowns(queries, con):
     query = queries['trust_30']
     total = sum(row['value'] for row in run(con, query['breakdown']))
     assert total == run(con, query['current'])[0]['rows']
+
+
+@pytest.mark.parametrize('scope', ['retention_7', 'retention_30', 'retention_all', 'retention_drill'])
+def test_returning_on_day_requires_a_strictly_earlier_day_in_this_scope(queries, con, scope):
+    query = queries[scope]
+    bounds = run(con, query['bounds'])[0]
+    start, end = bounds['current_start'], bounds['current_end']
+    extra = "and device='desktop'" if scope.endswith('_drill') else ''
+    actual = run(con, query['trend'])
+    # Independent oracle: distinct user-days, then count days after each user's first.
+    expected = run(con, f"""
+        with days as (
+            select distinct user_id, event_date from read_parquet('growth.parquet')
+            where event_date between date '{start}' and date '{end}' and user_id is not null {extra}
+        ), marked as (
+            select event_date, row_number() over(partition by user_id order by event_date) as day_number from days
+        ) select strftime(event_date, '%Y-%m-%d') as label, count(*) filter(where day_number > 1) as value
+          from marked group by event_date
+    """)
+    by_date = {r['label']: r['value'] for r in expected}
+    assert actual[0] == {'label': start, 'value': 0}
+    assert [r['value'] for r in actual] == [by_date.get(r['label'], 0) for r in actual]
+    assert any(r['value'] > 0 for r in actual[1:])
+
+
+@pytest.mark.parametrize(('period', 'expected', 'legacy'), [('7', 312, 12434), ('30', 1103, 51387), ('all', 4848, 168235)])
+def test_purchase_kpi_counts_purchasing_sessions_not_legacy_counters(queries, con, period, expected, legacy):
+    query = queries[f'executive_{period}']
+    bounds = run(con, query['bounds'])[0]
+    independent = run(con, f"""
+        with pairs as (
+            select user_id, session_id, bool_or(purchased) had_purchase, sum(purchases) legacy_value
+            from read_parquet('growth.parquet') where event_date between date '{bounds["current_start"]}'
+            and date '{bounds["current_end"]}' and user_id is not null and session_id is not null group by 1,2
+        ) select count(*) filter(where had_purchase) as n, sum(legacy_value) as legacy from pairs
+    """)[0]
+    assert independent == {'n': expected, 'legacy': legacy}
+    actual = run(con, query['current'])[0]
+    assert actual['purchasingSessions'] == expected
+    assert 'orders' not in actual
+    assert all('purchasing_sessions' in row and 'purchase_records' not in row for row in run(con, query['detail']))

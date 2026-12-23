@@ -26,13 +26,20 @@
       ],
       "rows": 360974,
       "bytes": 4561471,
-      "load": "BigQuery export 2026-09-14",
-      "source": "bigquery-public-data.ga4_obfuscated_sample_ecommerce via signalpath-analytics.signalpath.mart_growth_sessions"
+      "sha256": "339ff33873dab0f18b85e0553221cc564573ba8d6238ab90d2abcbb4312a6939",
+      "source": "bigquery-public-data.ga4_obfuscated_sample_ecommerce via signalpath-analytics.signalpath.mart_growth_sessions",
+      "snapshot": "BigQuery export 2026-09-14",
+      "load": "browser queries on all six pages"
     },
     "growth_products": {
       "file": "mart_growth_products.parquet",
       "pages": [
-        "products"
+        "executive",
+        "funnel",
+        "acquisition",
+        "products",
+        "retention",
+        "trust"
       ],
       "grain": "day-product-channel-device-country",
       "columns": [
@@ -48,8 +55,10 @@
       ],
       "rows": 13661,
       "bytes": 55229,
-      "load": "BigQuery export 2026-09-14",
-      "source": "bigquery-public-data.ga4_obfuscated_sample_ecommerce via signalpath-analytics.signalpath.mart_growth_products"
+      "sha256": "87a6882cb9e7152f96b46e6f6331cb5326ec51d7d010394e3ac18bc445ae8537",
+      "source": "bigquery-public-data.ga4_obfuscated_sample_ecommerce via signalpath-analytics.signalpath.mart_growth_products",
+      "snapshot": "BigQuery export 2026-09-14",
+      "load": "browser queries on all six pages"
     }
   }
 }

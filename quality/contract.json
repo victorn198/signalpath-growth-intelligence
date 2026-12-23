@@ -1,0 +1,17 @@
+{
+  "version": 1,
+  "dates":["2020-11-01","2021-01-31"],
+  "google_control": {
+    "dataset":"bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*",
+    "publication":"https://developers.google.com/analytics/bigquery/web-ecommerce-demo-dataset",
+    "image_url":"https://developers.google.com/static/analytics/bigquery/images/gms-query-results.png",
+    "image_sha256":"19b9cd781e8c8cf1f3a4c8f16078ed6a06ab2904ec79c7e440e6fc96c8dc674d",
+    "events":4295584,"users":270154,"days":92
+  },
+  "oracle":"Original event rows independent of mart storage rows; nonnull user-session tuples; purchase = event_name='purchase'; USD item_revenue_in_usd, not local currency, price times quantity or ecommerce event revenue. No order or unique line IDs inferred.",
+  "metrics":"docs/metric-rules.json",
+  "projection":"quality/official-export.sql",
+  "marts":{"sessions_sha256":"339ff33873dab0f18b85e0553221cc564573ba8d6238ab90d2abcbb4312a6939","products_sha256":"87a6882cb9e7152f96b46e6f6331cb5326ec51d7d010394e3ac18bc445ae8537"},
+  "unverified_without_full_source":["session and purchase identity at source","USD item lines, units and memberships","dated/filtered returning and purchasing users","historical channel and item taxonomy transformations"],
+  "not_certifiable_from_marts":["unique transactions","customer identity across devices","ordered journey steps","GA4 property or real-world commercial sales"]
+}

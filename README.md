@@ -1,90 +1,42 @@
 # SignalPath Growth Intelligence
 
-> Current evidence: [post-export reconciliation](docs/POST_EXPORT_RECONCILIATION.md) and [analysis readout](docs/ANALYSIS_READOUT.md). The case remains a historical demonstration, not production performance.
+[Read the calculation, scope, exceptions and worked example for every KPI](docs/METRIC_RULES.md).
 
-A bilingual product analytics case that turns public GA4 event data into decisions about acquisition quality, journey evidence, product demand, and return behavior.
+[What is independently verified (and what is not)](docs/SOURCE_PROOF.md).
 
-**[Open the live demo](https://signalpath-growth-intelligence.pages.dev/)** · [Leia em português](README.pt-BR.md)
 
-## Documentation
+[Live demo](https://signalpath-growth-intelligence.pages.dev/) · [Português](README.pt-BR.md) · [Analysis readout](docs/ANALYSIS_READOUT.md)
 
-- [Analysis readout](docs/ANALYSIS_READOUT.md)
-- [Data audit](docs/DATA_AUDIT.md)
-- [Dashboard guide](docs/DASHBOARD_GUIDE.md)
-- [Quality review](docs/DASHBOARD_QUALITY_REVIEW.md)
+Which product category should a growth team investigate next? In the final 30 days of the public Google Merchandise Store sample, apparel generated **$29,458 of $56,324 in item revenue (52.3%)**. Open Product Performance and compare that mix across channels or devices. This is a historical portfolio case, not evidence of a campaign's impact.
 
-![SignalPath Executive Growth](docs/images/en/executive-growth.png)
+![Executive dashboard in English](docs/images/en/executive-growth.png)
 
-## Business problem
+## What the numbers mean
 
-Growth teams often optimize sessions and clicks while losing sight of qualified behavior. SignalPath answers where users abandon purchase intent, which channels bring stronger journeys, and which product groups deserve experimentation.
+The Google Analytics 4 sample covers **November 1, 2020 through January 31, 2021**. The published session mart represents 4,295,584 events in 360,974 rows. Across the full history there are 270,154 observed users, 360,129 distinct user/session pairs, 4,848 sessions with a purchase flag and $362,110 in item revenue.
 
-## Data
+- **A purchasing session is not an order.** The export's legacy counter totals 168,235, including 158,941 on rows without a purchase flag. The dashboard counts distinct user/session pairs with the flag instead. Neither transaction IDs nor a certified order count are available here.
+- **Revenue comes from purchased items.** The session-based figure is $55 higher across the full history. It is a diagnostic, not an additional source of sales.
+- **Different audiences do not form a sequential funnel.** Event-stage reach is a full-source reference. It cannot identify where an individual abandoned checkout. A user may belong to more than one channel.
+- **Return behavior is scoped to the selected window and filters.** An observed return needs another active date; it does not establish acquisition cohorts or retention beyond this historical sample.
 
-- Official source: `bigquery-public-data.ga4_obfuscated_sample_ecommerce.events_*`.
-- Public Google Merchandise Store sample, 1 Nov 2020 to 31 Jan 2021.
-- The exported session mart represents 4,295,584 source events across 360,974 analytical rows; only compact derived marts are published.
-- The sample is obfuscated and may contain placeholders or internal inconsistencies.
+The [metric catalog](docs/METRIC_CATALOG.md), [source audit](docs/DATA_AUDIT.md) and [SQL receipts](docs/audit-evidence.json) explain the rules and limitations.
 
-## Decision experience
+## Try the checked-in snapshot
 
-`Executive Growth` → `Journey Evidence` → `Acquisition Quality` → `Product Performance` → `Repeat Behavior` → `Data Trust`
+You don't need a Google account, private database, source download or deployment.
 
-Each page follows situation, explanation, opportunity, and action. Live KPIs and comparisons are queried from compact marts in the browser. Metadata priors are unavailable rather than synthetic.
-
-## Architecture
-
-`GA4 BigQuery → Python/DuckDB → dbt marts → Parquet/JSON → React + ECharts + TanStack Table`
-
-The public app is static and can be hosted at zero fixed cost. The compact Parquet mart is compatible with DuckDB-WASM for client-side SQL exploration.
-
-### Mart strategy and loading
-
-- `mart_growth_sessions.parquet` preserves the user/session/day grain required for reach, purchases, acquisition, multi-day return behavior, and trust calculations. Intermediate funnel flags remain available only as a full-source reference.
-- `mart_growth_products.parquet` holds purchased product-day aggregates (about 60 KB). It is loaded for all revenue calculations; legacy session revenue is not additive across days.
-- DuckDB-WASM applies Parquet column projection and filter pushdown, so queries scan only the columns and row groups needed by the selected period and filters.
-- `mart-manifest.json` documents grain, capabilities, row counts, byte size, and loading policy. Pipeline validation enforces required columns and size budgets.
-- New business questions must be mapped to required metrics, dimensions, grain, and filter behavior before a mart is reduced. Unsupported views must be labeled explicitly rather than silently falling back to static totals.
-
-### Decision Labs on every page
-
-Every page includes five deterministic analytical lenses instead of a repeated generated narrative. The executive page covers:
-
-1. **Efficiency**: sessions per user, purchaser rate, purchases per buyer, and revenue per purchase.
-2. **Change drivers**: largest absolute channel changes against the selected prior window.
-3. **Stability**: descriptive daily coefficient of variation, not anomaly detection.
-4. **Concentration**: top-three user-segment membership share, not exclusive user attribution or HHI.
-5. **Scenario**: a user-controlled relative conversion uplift translated linearly into purchases and revenue; explicitly a sensitivity calculation, not a forecast.
-
-The design is informed by established exploration patterns such as GA4 funnel/segment explorations and Power BI decomposition, influencer, and anomaly views. Every result responds to the current period and filters; no insight value is hardcoded.
-
-The secondary labs are specific to their questions: full-source journey stages and filtered purchaser behavior, acquisition quality and reach sensitivity, product mix and velocity, multi-day return behavior, and data coverage, grain, reconciliation, and readiness. This dataset does not support true acquisition cohorts.
-
-## Run locally
-
-```powershell
-python -m venv .venv
-.venv\Scripts\pip install -r requirements.txt
-npm install
-python -m pipeline build --events D:\path\fact_events_cleaned.parquet --products D:\path\fact_product_cleaned.parquet
+```sh
+npm ci
 npm run dev
 ```
 
-Validate with `python -m pipeline validate`, `pytest`, `npm test`, `npm run build`, and `npm run test:e2e`. Filters execute client-side SQL against the compact Parquet mart through DuckDB-WASM.
+Select a 7-day or 30-day window for a previous-period comparison. Select full history to see the complete observation period without inventing a prior. The six workspaces cover executive metrics, journey evidence, acquisition, products, repeat behavior and data trust. Switch languages in the header.
 
-## Portfolio evidence
+## How it works
 
-- Correct event, session, user, item, and transaction grains.
-- Revenue counted from purchased items without multiplying event joins.
-- Funnel and channel metrics with explicit definitions and limitations.
-- Persistent English/Portuguese UI and responsive layouts.
-- Source lineage and measurement caveats visible in the product.
+React and ECharts render the dashboard. DuckDB-WASM queries two checked-in Parquet files in the browser. The session-day mart answers audience questions; the product-day mart supports revenue by product and shared dimensions. The separate [dbt daily model](models/mart_growth_daily.sql) is a reference model, not an extra service the dashboard requires.
 
-## Client adaptation
+To validate or rebuild, see the [mart contract](docs/agent-context/marts/CONTEXT.md). Rebuilding requires explicit source inputs; the public snapshot is enough to run and test the application. The [experience contract](docs/agent-context/experience/CONTEXT.md) covers browser tests. Start at the [project map](CONTEXT.md) for work across both.
 
-The same model can connect to a company's GA4 export, backend orders, media costs, and experimentation data. [Discuss a similar project](mailto:victorn198@outlook.com).
-
-See also [Portuguese documentation](README.pt-BR.md), [Portuguese analysis readout](docs/ANALYSIS_READOUT.pt-BR.md), [complete dashboard guide](docs/DASHBOARD_GUIDE.md), [dashboard quality review](docs/DASHBOARD_QUALITY_REVIEW.md), [metric catalog](docs/METRIC_CATALOG.md), [quality framework](docs/ANALYTICS_QUALITY_FRAMEWORK.md), and [demo guide](docs/DEMO_GUIDE.md).
-# Design innovation
-
-The **Growth Driver Tree** links active users, sessions, purchases, and tracked revenue in one decision path. It is recalculated with every filter and is designed to reveal where growth loses momentum before a team scales acquisition.
+[Dashboard guide](docs/DASHBOARD_GUIDE.md) · [Data reconciliation](docs/POST_EXPORT_RECONCILIATION.md) · [Demo guide](docs/DEMO_GUIDE.md) · [Contact Victor](mailto:victorn198@outlook.com)

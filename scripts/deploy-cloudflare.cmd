@@ -1,11 +1,13 @@
 @echo off
 setlocal
-set "ROOT=%~dp0.."
-set "HOME=D:\projects\.cloudflare-home"
-set "USERPROFILE=D:\projects\.cloudflare-home"
-set "XDG_CONFIG_HOME=D:\projects\.cloudflare-home"
-set "npm_config_cache=%ROOT%\.npm-cache"
-if not exist "%HOME%" mkdir "%HOME%"
-cd /d "%ROOT%"
+if /I not "%~1"=="--publish" (
+  echo Local validation: npm run build. Actual publication: scripts\deploy-cloudflare.cmd --publish
+  exit /b 2
+)
+cd /d "%~dp0.." || exit /b 1
+call node scripts\deploy-preflight.mjs || exit /b 1
+call python -m pipeline validate || exit /b 1
 call npm run build || exit /b 1
-call node_modules\.bin\wrangler.cmd pages deploy dist --project-name=signalpath-growth-intelligence --branch=main --commit-dirty=true
+call node scripts\deploy-preflight.mjs || exit /b 1
+call node_modules\.bin\wrangler.cmd pages deploy dist --project-name=signalpath-growth-intelligence --branch=main
+exit /b %ERRORLEVEL%

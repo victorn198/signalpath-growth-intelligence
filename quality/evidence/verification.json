@@ -1,0 +1,28 @@
+{
+  "contract_version": 1,
+  "full_raw_source": {
+    "status": "not_supplied_not_verified"
+  },
+  "google_image_sha256": "19b9cd781e8c8cf1f3a4c8f16078ed6a06ab2904ec79c7e440e6fc96c8dc674d",
+  "marts_sha256": {
+    "products": "87a6882cb9e7152f96b46e6f6331cb5326ec51d7d010394e3ac18bc445ae8537",
+    "sessions": "339ff33873dab0f18b85e0553221cc564573ba8d6238ab90d2abcbb4312a6939"
+  },
+  "not_certified": [
+    "unique transactions",
+    "customer identity across devices",
+    "ordered journey steps",
+    "GA4 property or real-world commercial sales"
+  ],
+  "official_reference": {
+    "days": 92,
+    "events": 4295584,
+    "users": 270154
+  },
+  "synthetic_fixture": {
+    "comparisons": 80,
+    "fixture_sha256": "48424800c9eb19680d3142f0da98bafb5c4a1317022bf095e0da1049cb7d6e91",
+    "scopes": 8,
+    "status": "passed_not_real_source"
+  }
+}

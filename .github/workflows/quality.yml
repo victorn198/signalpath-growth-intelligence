@@ -1,0 +1,36 @@
+name: Validate portfolio
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+          cache: pip
+      - run: npm ci
+      - run: python -m pip install -r requirements.txt
+      - name: Validate the published marts without source credentials
+        run: |
+          python -m pipeline validate
+          python scripts/validate-framework.py
+          python -m pytest -q
+      - name: Verify independent Google control, synthetic source lineage and frozen receipt
+        run: |
+          python quality/verify.py --output "$RUNNER_TEMP/signalpath-proof.json"
+          diff -u quality/evidence/verification.json "$RUNNER_TEMP/signalpath-proof.json"
+      - run: npm test
+      - run: npx playwright install --with-deps chromium
+      - name: Test the production build in Chromium
+        run: npm run test:e2e

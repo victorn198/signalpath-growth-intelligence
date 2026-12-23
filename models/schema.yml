@@ -8,4 +8,5 @@ models:
       - name: active_users
         tests: [not_null]
       - name: sessions
+        description: Distinct non-null (user_id, session_id) pairs observed on this day; do not sum across dates for a window-level count.
         tests: [not_null]
